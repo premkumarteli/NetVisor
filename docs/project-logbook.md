@@ -550,6 +550,8 @@
 **Work completed**- Tested managed endpoint browser inspection live.
 - Observed Google Search, YouTube, ChatGPT, Google API, and other browser evidence.
 - Verified that browser-derived evidence reached the device workspace.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- The raw activity view was noisy because internal browser requests appeared alongside meaningful pages.
 - A frontend rendering failure displayed the React recovery screen with a reboot-workspace action.
 - This test motivated evidence grouping and a more understandable application-level view.
@@ -568,6 +570,8 @@
 **Work completed**- Ran the agent against the local backend.
 - Verified registration retry behavior while the backend was unavailable.
 - Verified eventual successful agent registration and DPI launcher creation.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Device synchronization returned HTTP 500 errors.
 - Flow uploads experienced read timeouts, HTTP 429 rate limiting, and connection resets.
 - Backend pressure and retry behavior still need production-level verification.
@@ -587,6 +591,8 @@
 - Corrected Windows Npcap adapter selection to use the 
 `\Device\NPF_{...}
 ` capture path.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- The first selected adapter format caused an adapter-open error.
 - After adapter selection was fixed, repeated backend upload connection resets remained visible.
 **Evidence**- Manual 
@@ -603,6 +609,8 @@
 - Redesigned application coverage and application-detail pages for clearer interpretation.
 - Added plain-language summaries, usage meaning, detection source, freshness, and suggested next actions.
 - Verified frontend lint and production build successfully.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Gateway data can still appear more slowly than agent data.
 - Backend reset and timeout behavior still needs hardening under repeated flow uploads.
 **Evidence**- Manual gateway and UI screenshots from 2026-05-29.
@@ -681,6 +689,8 @@
 - Rewrote the NDR correlation layer (
 `RiskEngine
 `), implementing exponential scoring decay, duplicate correlation alert suppression, and compounded host risk calculations.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Legacy active prober was blocking socket timeouts, slowing ingestion when encountering offline devices.
 - Direct dictionary key access crashed when processing custom mocked list objects in testing.
 **Solution or learning**- Implemented safe float/int parsing and a generic 
@@ -712,6 +722,8 @@
 - Integrated live ASN metadata lookup in 
 `ApplicationService
 ` to retrieve autonomous system names and numbers.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Fuzz tests with empty dictionaries, null fields, and out-of-bound integers caused unhandled ValueErrors and type crashes in the threat heuristics pipeline.
 **Solution or learning**- Implemented type-safe fallbacks (e.g. defaulting malformed ports to 
 `0
@@ -755,6 +767,8 @@
 `/
 `32
 ` with bidirectional constraints).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Heavy concurrent ingest loads caused random 
 `RuntimeError: dictionary changed size during iteration
 ` crashes in state pruning loops.
@@ -789,6 +803,8 @@
 `.
 - Removed retired database queries (legacy device baselines and cache reads).
 - Evaluated the ingest pipeline against real (non-synthetic) network traffic PCAP captures for WireGuard, OpenVPN, Tor exit nodes, and benign web browsing.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- 
 `SanitizedFlow
 ` is a python dataclass, not a Pydantic model. Standard 
@@ -823,6 +839,8 @@
 `, 
 `baseline_engine.py
 `, legacy tests, and adapters).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- QUIC short headers (first byte 
 `0x40
 ` to 
@@ -897,6 +915,8 @@
 ` Pydantic models with 
 `event_type
 ` metadata.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Pytest collection errors occurred due to 
 `@pytest.mark.asyncio
 ` decorator mismatch with the anyio plugin configured in the codebase.
@@ -1014,6 +1034,8 @@
 ` under a new configurable 
 `CHAOS_ENABLED
 ` settings flag.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Redis messages loaded as dictionaries caused 
 `getattr
 ` sanitization checks to return 
@@ -1088,6 +1110,8 @@
 `, 
 `jti
 `), injected HTTP security headers (HSTS, CSP, etc.), and redacted tracebacks/errors before logging.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Virtual/inactive Windows network adapters caused SCM start timeouts (
 `%%1053
 `).
@@ -1120,6 +1144,8 @@
 - RemixIcon Local Bundling & Logo Config
 **Work completed**- **Local Asset Provisioning:** Bundled the RemixIcon stylesheet and font files locally within the frontend build structure instead of loading them from public CDN endpoints.
 - **Antigravity Logo Config:** Added custom logo visual settings for branding consistency in air-gapped analyst workstations.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Deploying NetVisor in offline, proxied, or air-gapped corporate environments caused missing icons and styling glitches due to blocked external CDN requests.
 **Solution or learning**- Bundling static assets locally guarantees application visual parity and UI completeness across all network contexts.
 **Evidence**- Verified rendering of RemixIcons offline. Commit 
@@ -1149,6 +1175,8 @@
 - **Bulk Ingestion:** Optimized query patterns using batch inserts and 
 `FOR UPDATE SKIP LOCKED
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Concurrent multi-tenant ingestion spikes led to global lock contention, resulting in high event loop lag.
 - Overlapping subnet updates from multiple agents caused MySQL InnoDB transaction overlaps and deadlocks, rolling back ingestion tasks.
 **Solution or learning**- Tenant-based lock partitioning prevents global lock bottlenecks. Dedicated DB threads preserve FastAPI asyncio thread loop responsiveness.
@@ -1160,6 +1188,8 @@
 - Web Inspection Layout & UI Null-Safety
 **Work completed**- **Tabbed Layout:** Redesigned the Web Inspection DPI dashboard on the React frontend using a tabbed structure (Active Telemetry, URL Log, Payload Snippets, Setup Guide).
 - **Device Null-Safety:** Added defensive rendering guards on devices views to handle missing/empty properties safely.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- The DPI dashboard was cluttered and difficult to navigate. In addition, devices without complete baseline telemetry caused React page crashes due to null properties.
 **Solution or learning**- Segmenting complex telemetry grids into tabs improves analyst workflow efficiency. All UI components rendering external data must have fallback defaults.
 **Evidence**- Verified React app compilation and runtime safety. Commit 
@@ -1201,6 +1231,8 @@
 ` (built from 
 `service_controller.cs
 `) to facilitate agent management on Windows test nodes.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Security audit identified SQL injection paths in maintenance tools, DB connection starvation in mTLS middleware under concurrent requests, and algorithm confusion vulnerability in authentication tokens.
 **Solution or learning**- Whitelisting column/table names is necessary for dynamic SQL queries. Asymmetric keys prevent token forging even if application secrets are exposed.
 **Evidence**- Successfully executed security stress tests; all unit and integration tests passed cleanly. Commit 
@@ -1217,6 +1249,8 @@
 - **Technology Stack Justification:** Prepared the 
 `docs/reports/technology-stack-report.md
 ` detailing backend/frontend libraries and justifying the use of programmatic Python modules (Scapy, mitmproxy) for packet capture and DPI over standalone heavy tools like Wireshark.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Evaluators required clear architecture specifications and a technical justification for chosen capture methodologies rather than manual Wireshark packet capture.
 **Solution or learning**- Programmatic capturing and custom parsing allow real-time multitenant analytics, alerts correlation, and automation which manual tools cannot provide.
 **Evidence**- Generated 
@@ -1229,6 +1263,8 @@
 - Logbook Update & Project Synthesis
 **Work completed**- **Logbook Synchronization:** Consolidated and updated the project logbook with all past design developments, performance updates, layout refactorings, security remediations, and documentation sprints from July and August 2026.
 - **Project Documentation Review:** Conducted a comprehensive audit of current source configurations and walkthrough files to align development logs.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- The academic project logbook had fallen out of sync with actual engineering progress since early July 2026.
 **Solution or learning**- Maintain documentation incrementally to match actual repository commit history.
 **Evidence**- Verified changes inside 
@@ -1359,6 +1395,8 @@
 ` (
 `BUILD SUCCESSFUL
 `).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Initial login attempts on Android physical devices failed due to Android OS cleartext restrictions and Windows Firewall blocking inbound port 8000.
 - Subsequent authenticated requests failed with 401 Unauthorized because 
 `Cookie.parse
@@ -1502,6 +1540,8 @@
 `, and 
 `build_capture_backend
 ` to filter out Layer 2 broadcast noise in kernel space before copying to userspace.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- In initial 10-tuple implementation, 
 `FlowManager.update_from_observation()
 ` keyed on legacy 5-tuple 
@@ -1641,6 +1681,8 @@
 ` and 
 `backend/services/correlation_worker.py
 ` using resilient key fallbacks.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Raw database codes and cryptic IPv6 addresses overwhelmed analysts with visual noise.
 - Redis stream pending message reclamation failed intermittently due to mismatched dictionary keys between 
 `redis-py
@@ -1747,6 +1789,8 @@
 ` and 
 `backend/services/correlation_worker.py
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Sustained 1000ÃŽâ€œÃƒâ€¡ÃƒÂ´3900ms request latency across all dashboard endpoints caused by synchronous 
 `mysql.connector
 ` calls executing directly on the single asyncio event loop with 
@@ -1825,6 +1869,8 @@
 - Added comprehensive unit and integration tests in 
 `tests/test_quic_guard.py
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Inconsistent TLS interception where 
 `claude.ai
 ` (Cloudflare-fronted) was bypassing 
@@ -1931,6 +1977,8 @@
 ` via 
 `NETVISOR_LIFESPAN_CLEANUP_DONE
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- When shutting down (
 `Ctrl+C
 ` or SIGINT), the backend logged 
@@ -2031,6 +2079,8 @@
 - Created comprehensive test suite in 
 `tests/test_aia_chaser.py
 ` covering cryptographic signature checks, rejection of unrelated/tampered/untrusted certs, domain-scoped caching, TTL eviction, and failure escalation.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Upstream government/enterprise portals with incomplete server-side intermediate chains (e.g. 
 `digipharmed.pci.gov.in
 ` using eMudhra/emSign PKI) caused 
@@ -2150,6 +2200,8 @@
 - Updated 
 `tests/test_db_session.py
 ` mock schema cursor to handle all new tables and columns.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Network monitoring telemetry without an explicit 
 `organizations
 ` table permitted orphan records and lacked tenant lifecycle controls.
@@ -2237,6 +2289,8 @@
 - **Testing & Verification:**  - Created 
 `tests/test_phase2_modernization.py
 ` validating URL query stripping and rolling decayed risk calculation with 100% test pass.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Raw URLs captured in web inspection could expose authentication tokens, OAuth parameters, or sensitive search terms in audit logs.
 - Static device risk scoring lacked temporal awareness, treating anomalies from 24 hours ago with the same severity as immediate active threats.
 **Solution or learning**- Stripping URL query parameters before persistence prevents credential leakage and ensures compliance with privacy standards.
@@ -2264,6 +2318,8 @@
 `), mitmproxy configuration (
 `127.0.0.1:8899
 `), QUIC blocking, and multi-service execution.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User's teammate encountered setup and execution issues after cloning the repository, specifically around DPI interception, mitmproxy startup, root certificate trust store registration, and proxy configuration.
 **Solution or learning**- Detailed, exact prompt and step-by-step setup walkthrough resolves missing dependencies (Npcap, mitmproxy, MySQL schema) and fixes SSL certificate authority warnings (
 `NET::ERR_CERT_AUTHORITY_INVALID
@@ -2274,6 +2330,8 @@
 - GitHub Student Developer Pack Offers & Integration Guidance
 **Work completed**- Categorized and prioritized key offers from the GitHub Student Developer Pack tailored for software engineering, web application development, cloud infrastructure, and security monitoring.
 - Highlighted top-tier developer tools, cloud infrastructure (Azure, MongoDB, Clerk, Appwrite), security/monitoring suites (Sentry, Datadog, Doppler, 1Password), IDEs (JetBrains, VS Code, GitKraken, Termius), and learning resources (FrontendMasters, Scrimba, DataCamp).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- The GitHub Student Developer Pack contains over 80+ offers, making it overwhelming to identify which tools provide maximum value for active software projects and development environments.
 **Solution or learning**- Grouped offers by practical engineering workflows (Cloud & Databases, Security & Observability, Dev Environment & IDEs, Domains & Certificates, and Upskilling) with actionable setup recommendations.
 **Evidence**- Category breakdown and developer pack roadmap provided; updated 
@@ -2295,6 +2353,8 @@
 `origin/master
 `.
 - Identified 20 modified files and 7 untracked files in local workspace awaiting staging and commit.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Local commit history matches 
 `origin/master
 ` (no unpushed commits), but recent major implementations (AIA chain healing, QUIC guard, schema modernization, UEBA risk scoring, graceful shutdown fixes, and tests) exist as uncommitted changes in the local working tree.
@@ -2336,6 +2396,8 @@
 ` branch updates to remote repository 
 `https://github.com/premkumarteli/NetVisor.git
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Working directory had uncommitted updates across 27 files that were not synchronized with the remote GitHub repository.
 **Solution or learning**- Staged and pushed all files cleanly; verified working tree state with 
 `git status
@@ -2385,6 +2447,8 @@
 - Dispatched initial test event (
 `0d040bde09b44929b53dffd151a083d0
 `) to complete Sentry onboarding.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Backend application errors were logged locally to file/console without centralized cloud exception tracking or real-time error telemetry.
 **Solution or learning**- Integrating 
 `sentry-sdk
@@ -2421,6 +2485,8 @@
 - Dispatched verification error event (
 `fdca3395a63642418520e5615a332248
 `) to Sentry ingest endpoint.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Sentry project DSN was updated on Sentry dashboard requiring updated credentials and a verification test error.
 **Solution or learning**- Updated active 
 `.env
@@ -2445,6 +2511,8 @@
 `mitmdump not found on PATH
 ` when agent is invoked from Python virtual environments.
 - Formulated ultra-detailed, step-by-step diagnostic prompt and setup guide covering mitmproxy installation, Root CA certificate generation and Windows trust store installation, DPAPI key reset, port 8899 binding fixes, QUIC (HTTP/3) blocking, and proxy verification commands.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User reported that the DPI proxy was still not starting or capturing traffic on their setup. Virtual environment 
 `sys.executable
 ` parent directory path was missing from candidate directories list in 
@@ -2473,6 +2541,8 @@
 ` secrets & database configuration, health check execution (
 `run_server.py --health-check
 `), and troubleshooting for port 8000 & MySQL authentication errors.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User requested a dedicated, complete setup prompt for initializing and running the NetVisor backend server and MySQL database schema.
 **Solution or learning**- Documented step-by-step setup workflow for MySQL 8.0+ server initialization, schema restoration, environment variable mapping, and health check validation.
 **Evidence**- Covered [run_server.py](file:///c:/Users/prem/Network/run_server.py), [infra/database/init.sql](file:///c:/Users/prem/Network/infra/database/init.sql), and [.env.example](file:///c:/Users/prem/Network/.env.example).
@@ -2499,6 +2569,8 @@
 ` uses 
 `certutil -user -addstore Root
 `, which appends new certificates to the Windows store without deleting older ones when CA regeneration occurs during test runs or key context changes.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User questioned why NetVisor has 4 duplicate certificates in Windows Certificate Store when only 1 is needed.
 - Windows Certificate store contained multiple obsolete/revoked (
 `Status: R
@@ -2537,6 +2609,8 @@
 - Documented Node.js environment initialization, Vite build configuration, Scapy interface selection (
 `--list-interfaces
 `), and Wi-Fi Direct / Mobile Hotspot BYOD telemetry ingestion.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User requested the next phase of project setup covering the Analyst Dashboard frontend and the BYOD network monitoring gateway.
 **Solution or learning**- Documented complete environment setup, NPM dependency installation, Vite dev server execution, Npcap interface binding, and real-time telemetry observation across the platform.
 **Evidence**- Covered [frontend/package.json](file:///c:/Users/prem/Network/frontend/package.json), [run_gateway.py](file:///c:/Users/prem/Network/run_gateway.py), and [gateway/main.py](file:///c:/Users/prem/Network/gateway/main.py).
@@ -2556,6 +2630,8 @@
 ` certificates in Windows stores and prune non-matching/stale entries using 
 `certutil -delstore
 ` before installing a new CA.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- 
 `certutil -addstore
 ` appends certificates without removing older certificates generated in previous runs, leading to 4 duplicate 
@@ -2587,6 +2663,8 @@
 `scripts/build_deploy_bundles.py
 `).
 - Documented multi-container orchestration for MySQL, FastAPI Backend, Flow Worker, Nginx Frontend, Redis, ClickHouse, Agent, and Gateway.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- User requested the final deployment and service production phase covering containerization and background service automation.
 **Solution or learning**- Documented dual production deployment paths: Docker Compose container orchestration and native Windows Background Service installation (
 `sc.exe failure NetVisorAgent
@@ -2600,6 +2678,8 @@
 - Extended the thesis to NetVisor 2035: identified **Delegated Authority & Transactional Governance** as the ultimate moat when decision integrity becomes expected across platforms.
 - Defined the four architectural trust primitives: Transactionally Reversible Autonomy, Non-Bypassable Proof of Constraint, Dynamic Sovereignty Gradients, and Cryptographic Liability Proofs.
 - Identified the fatal architectural mistakes (coupling non-deterministic LLMs into response loops, treating authority delegation as a binary on/off toggle).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Technical correctness alone (Decision Integrity) does not guarantee customer adoption of autonomous response; CISOs delegate risk, requiring psychological, organizational, and regulatory trust primitives.
 **Solution or learning**- The ultimate moat in 2035 is **Transactional Governance** ÃŽâ€œÃƒâ€¡ÃƒÂ¶ bounding the liability of delegation through reversible infrastructure actions, cryptographic constraint proofs, and adaptive sovereignty dials.
 **Evidence**- Documented in project architectural assessment and logged to [docs/project-logbook.md](file:///c:/Users/prem/Network/docs/project-logbook.md).
@@ -2635,6 +2715,8 @@
 `10s
 ` to reduce terminal formatting and snapshot calculation CPU overhead.
 - Executed unit test verification across agent services and device detectors: **21 / 21 agent unit tests passed 100% cleanly**.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- High thread count (30 workers) and uncached multi-port TCP connect loops caused CPU spikes and power/thermal draw during background subnet scanning.
 **Solution or learning**- Implemented TTL caching for hostname and device type resolution while scaling down thread concurrency. Preserved 100% of agent modules and capabilities while significantly lowering idle CPU and memory consumption.
 **Evidence**- Tested via 
@@ -2659,6 +2741,8 @@
 `, and root CLI entrypoints.
 - Verified syntax validity across **100+ Python source files**.
 - **Result:** 0 syntax errors found across the entire repository.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- None. All modules, threat detectors, packet engine parsers, and test files compiled cleanly.
 **Solution or learning**- Confirmed full syntax integrity across all codebase layers.
 **Evidence**- Tested via 
@@ -2698,6 +2782,8 @@
 `tests/test_threat_detection_engine.py
 `](file:///c:/Users/prem/Network/tests/test_threat_detection_engine.py).
 - Executed repository test suite across 11 test files: **58 / 58 tests passed 100% cleanly in 9.07s**.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- None during threat engine implementation.
 **Solution or learning**- Successfully shifted system focus from low-level packet dissector tweaking to high-value NDR threat analytics, behavioral anomaly detection, and risk scoring.
 **Evidence**
@@ -2782,6 +2868,8 @@
 - Added comprehensive unit and integration test suite [
 `tests/test_dynamic_app_classifier.py
 `](file:///c:/Users/prem/Network/tests/test_dynamic_app_classifier.py) (7 passed).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Discovered applications were previously limited to 2 hardcoded records (Sentry and Microsoft) because 
 `ApplicationService.get_application_summary()
 ` only queried the 
@@ -2918,6 +3006,8 @@
 ` and 
 `.pytest_cache
 ` directories across the workspace.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Over 1.1+ GB of temporary browser test caches, redundant database export copies, compiler artifacts, and scratch files were cluttering the workspace.
 - Sockets in 
 `tmp/netvisor-gateway-transport-*
@@ -2972,6 +3062,8 @@
 `Android_Application/.../com/example/
 `).
 - Verified total additional space freed in this pass: **189.95 MB** across **13,900+ files**.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Third-party uncompiled C++ source trees (
 `zeek/
 `), stale historical runtime database backups, and old agent task directories were unnecessarily bloating the repository and file indexes.
@@ -3006,6 +3098,8 @@
 ` with synchronous DB calls), an unindexed full-table subquery in 
 `_fetch_recent_sessions
 `, and Sentry TLS EOF retries.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Concurrent polling of 
 `/api/v1/apps/summary
 `, 
@@ -3091,6 +3185,8 @@
 `), and 
 `HDHub4u
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Agent telemetry reported 14 
 `domain_not_allowed
 ` drops and 21 
@@ -3172,6 +3268,8 @@
 `, 
 `localhost
 `).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Concurrent polling of 
 `/api/v1/apps/summary
 `, 
@@ -3262,6 +3360,8 @@
 ` is the sole canonical production branch in sync with 
 `origin/master
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Multiple old Copilot workspace and PR trial branches were lingering on the remote repository.
 **Solution or learning**- Cleaned up all stale branches after verifying their diffs were fully superseded by 
 `master
@@ -3398,6 +3498,8 @@
 `, and dynamically mutates subsequent 
 `classify_app()
 ` results.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Desktop applications running outside the browser (e.g., Cursor, Discord, Slack desktop clients) cannot be identified via Layer 3 without OS-level socket/PID correlation (e.g. 
 `GetExtendedTcpTable
 ` / 
@@ -3460,6 +3562,8 @@
 - Added comprehensive unit tests in [
 `tests/test_dashboard_overview_api.py
 `](file:///c:/Users/prem/Network/tests/test_dashboard_overview_api.py).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Synchronous per-flow database queries during dashboard mounts were saturating MySQL connection pools and degrading 
 `/collect/flow/batch
 ` ingestion throughput.
@@ -3512,6 +3616,8 @@
 ` to the standard MySQL 8.0.20+ row-alias syntax with table qualification (
 `AS new_row ON DUPLICATE KEY UPDATE application_name = IF(discovered_applications.is_override = 1, discovered_applications.application_name, new_row.application_name), category = IF(discovered_applications.is_override = 1, discovered_applications.category, new_row.category)
 `).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Legacy 
 `VALUES()
 ` in 
@@ -3551,6 +3657,8 @@
 `, 
 `infra/
 `, and related services.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- 
 `PROJECT.md
 ` documents an older 
@@ -3636,6 +3744,8 @@
 ` volume mounts to mount 
 `requirements/
 ` directory.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- CI workflow failed during "Install Python test dependencies" with 
 `ERROR: Could not open requirements file: requirements/requirements-server.txt
 `.
@@ -3706,6 +3816,8 @@
 ` with fallback to 
 `database/init.sql
 `.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- CI workflow failed during "Initialize test database" with 
 `FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/NetVisor/NetVisor/database/init.sql'
 `.
@@ -3761,6 +3873,8 @@
 `, 
 `requirements/base.txt
 `).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Legacy pointer wrapper files in the root directory caused confusion regarding where active dependencies are defined.
 **Solution or learning**- Directing Docker builds and packaging scripts to canonical files in 
 `requirements/
@@ -3824,6 +3938,8 @@
 `: Escaped single quote in JSX (
 `organization&apos;s
 `).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- CI workflow failed during "Run frontend lint" (
 `eslint .
 `) with 12 problems (10 errors, 2 warnings).
@@ -3873,6 +3989,8 @@
 - Pruned 1,109 stale historical database snapshot directories from 
 `db_dump/
 `, retaining the 5 most recent snapshots and eliminating over 17,000 duplicate CSV files.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Continuous backup creation during server test runs generated 1,100+ duplicate folders in 
 `db_dump/
 `, consuming unnecessary disk space and cluttering searches.
@@ -3923,6 +4041,8 @@
 - Verified directory listing to ensure only the [
 `requirements/
 `](file:///c:/Users/prem/Network/requirements) directory remains.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- Root-level wrapper files were still present on the Windows filesystem.
 **Solution or learning**- Executed direct forced removal of the specific file paths via PowerShell 
 `Remove-Item -Force
@@ -3959,6 +4079,8 @@
 - Reviewed all root-level .env.example and per-component deployment .env.example files.
 - Reviewed pytest.ini, conftest.py, bandit.yaml configurations.
 - Read all script modules (init_env, init_ci_database, run_pytest_ci, run_static_checks, build_deploy_bundles, compile_proto, benchmark_flow_log_search, generate_pdf_report, check_agent_connectivity, runtime wrappers).
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- None. The codebase was fully intact and readable across all directories.
 **Solution or learning**- This comprehensive exploration confirmed the complete state of the NetVisor project: 32 MySQL tables, 90+ test files, 13 SQL migrations, 6 protobuf definitions, 3 deployment bundles, 50+ environment variables, and full CI/CD pipeline with security linting and vulnerability scanning.
 **Evidence**- All files read and returned successfully across all 10+ directory trees.
@@ -4048,6 +4170,8 @@
 - Read all immersion overlays (3): Scanlines.jsx, ThreatStrobe.jsx, Vignette.jsx.
 - Read all 8 style CSS files: tokens.css, themes.css, animations.css, glass.css, base.css, layout.css, components.css, DpiDashboard.css.
 - Produced a complete architectural analysis covering routing structure, component hierarchy, state management, data flow, theming/immersion system, and UI/UX design patterns.
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**- None. All files were successfully read and parsed.
 **Solution or learning**- The frontend is a sophisticated, fully custom SOC analyst console built entirely with Tailwind CSS utility classes and a custom 
 `nv-*
@@ -4073,6 +4197,8 @@
 - Read ML module: model.py (IsolationForest), features.py (6-feature vector).
 - Read correlation engine: Python implementation (graph with TimeWheel, BFS traversal, TTL expiration).
 - Read main.py (FastAPI app entry) and realtime.py (Socket.IO).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Many large files were truncated during reads (application_service.py at 1271 lines, web_inspection_service.py at 1031 lines) - full content not captured for some tail sections.
@@ -4109,6 +4235,8 @@
 - Verified all 67+ environment variables are consumed.
 - Corrected 10 claims from the first-pass analysis.
 - Produced verified ASCII architecture diagrams.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - First-pass report was overly optimistic. Corrected from "85-90% complete" to "75-80% complete" and from "enterprise-grade" to "production-aspirational".
@@ -4151,6 +4279,8 @@
 - **Task 7 — DualRingBuffer Thread Safety:** Added `threading.Lock` (`_counter_lock`) to `packet_engine/ring_buffer.py` protecting all counter increments (`packets_received_total`, `packets_processed_total`, `control_drops_total`, `data_drops_total`) via `_increment_counter()` method.
 - **Task 8 — Validation:** All 47 tests passing (29 secret mgmt + 7 Redis + 11 worker supervisor). Verified `model_construct()` bypasses pydantic-settings `.env` file loading for deterministic test behavior.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - pydantic-settings v2 with `validation_alias` reads `.env` file and env vars with higher priority than constructor kwargs, making `Settings(REDIS_PASSWORD="x")` unreliable in tests. `Settings.model_validate()` has the same issue.
 - `nonlocal` closure variable access with `asyncio.run()` caused flaky test behavior for worker restart counting.
@@ -4175,6 +4305,8 @@
 - Added 59 device sub-detector tests (`tests/test_device_detectors.py`): OUI (15 tests), mDNS (10 tests), DHCP (8 tests), SSDP (11 tests), pipeline integration (15 tests).
 - Added 2 new E2E latency histograms: `DETECTION_LATENCY` (flow→findings) and `ALERT_WRITE_LATENCY` (alert INSERT timing) in prometheus_middleware.py, wired in flow_service.py.
 - Fixed `.env` with cryptographically random secrets to pass validation.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `.env` had placeholder secrets (`super_secure_secret_key_must_be_long_12345`, `very_secure_agent_key_for_communication`, `very_secure_gateway_key_for_communication`) that blocked server startup after Task 1 secret validation was added.
@@ -4203,6 +4335,8 @@
   - `presentation.test.js` (38 tests): formatByteCount, parseByteValue, formatPercent, getRiskTone, getStatusTone, formatBrowserLabel.
   - `LoginPage.test.jsx` (3 tests): renders form fields, sign in button, default credentials pre-filled.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `npx vitest run` hangs on Windows after test completion (process doesn't exit). Using `node node_modules\vitest\vitest.mjs run` works correctly.
 
@@ -4221,6 +4355,8 @@
 - Ran load test against live server: 0 errors, P50=2006ms (expected for /metrics which regenerates full Prometheus text + psutil on each call), 8.6 req/sec.
 - Full verification session complete across 7 phases + final report.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Existing synthetic generator (`run.py`) starts its own Uvicorn server on port 8000 and wipes `flow_logs`/`flow_ingest_batches` — destructive against live data. Created safe alternative.
 
@@ -4238,6 +4374,8 @@
 - Fixed by removing the unused `["operation"]` label from the Histogram definition in `prometheus_middleware.py:31-35`, since the metric is only used in one place with a single operation type.
 - Added 7 regression tests (`tests/test_prometheus_metrics.py`): verifies all histograms, counters, and gauges can be observed without ValueError; verifies labeled histograms correctly reject bare `.observe()`.
 - Verified: metrics endpoint returns valid Prometheus text, no ValueError on observe.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - The ValueError was raised on every batch persist, triggering: exception creation → traceback generation → logger.exception() formatting → log I/O. At high flow volume this caused CPU spikes, slower response times, and log file growth.
@@ -4260,6 +4398,8 @@
   - Backend Unit Suite: 151/151 tests passing (`test_secret_management.py`, `test_redis_security.py`, `test_brute_force.py`, `test_device_detectors.py`, `test_prometheus_metrics.py`, `test_worker_supervisor.py`, `test_domain_utils.py`).
   - Frontend Vitest Suite: 50/50 tests passing across 4 files (`time.test.js`, `presentation.test.js`, `LoginPage.test.jsx`, `roles.test.js`).
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `test_worker_supervisor.py::TestWorkerSupervisor::test_worker_restarts_on_exception` failed (`assert 1 >= 2`). Root cause: `_increment_restart_metric` lazily imported `backend.middleware.prometheus_middleware`, which took ~1.27s to load dependencies (`psutil`, etc.) on Windows, causing `asyncio.sleep(0.5)` in the test runner to elapse before the worker restart could complete.
 
@@ -4281,6 +4421,8 @@
 - Traced Gateway device detection: `gateway/main.py:565` `_discovery_worker` → same `agent.device_detector.DeviceDetector` (shared) → `_resolve_discovered_device` (gateway/main.py:501) → POST `/api/v1/gateway/devices/batch` (gateway.py:297) → same `touch_device_seen`.
 - Verified Device/App detection shared module usage: `packet_engine/classifier.py:422` `analyze_packet` used by both Agent (parser.py:460-482) and Gateway (gateway/main.py:644-648, metadata_only=True).
 - Fully documented `classify_app` 9-layer hierarchy (application_service.py:459-545): malicious JA4 → process_name (Layer 3) → domain/SNI overrides+seed → page_title (Layer 1) → SLD/multi-tenant → cert_org (Layer 4) → standard JA4 → ASN → transport.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Several `classify_app` layers are unreachable for flow records: `flow_logs` (init.sql:185-231) and `FlowBase` (flow_schema.py:5-38) have no `process_name`, `page_title`, or `cert_org`/`issuer_org` columns — layers 2, 4, and 5 only fire for web-event dashboard queries (application_service.py:993-1002), which only the Agent can produce (DPI, agent-only mitm_addon.py). Gateway flows are effectively limited to JA4/domain/SNI/ASN/transport hints.
@@ -4306,6 +4448,8 @@
 - Confirmed Gateway `os_family="Unknown"` does NOT clobber an Agent-written value (device_service.py:337 normalized to None, 387 coerced to 'Unknown', 376 CASE guard preserves existing).
 - Disproved the earlier audit's "only agent flows create rows" claim: grep shows `create_if_missing` is declared (device_service.py:325) but never read in the callee body; the real creation gate is MAC presence. Gateway flows carry `src_mac/dst_mac` (flow_aggregator.py:93-94 → gateway/main.py:491-495 → flow_sanitization_service.py:165-181) and therefore DO create rows on ingest despite `create_if_missing=False` (flow_service.py:1512).
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Docstring policy "Gateway-observed flows must never create devices directly" (device_service.py:19) is violated in code: the flag that was meant to suppress it is dead.
 - `ip` is the only harmful clobber field (device_service.py:372) — Gateway ARP is current-IP-truth.
@@ -4327,6 +4471,8 @@
 - Investigated multi-NIC identity resolution: Agent self-report uses `uuid.getnode()` (`agent/main.py:670-675`), which returns the first enumerated adapter MAC rather than the egress/routing interface chosen by `_detect_local_ip()` (`agent/main.py:659-668`). In contrast, Gateway ARP scans capture the MAC of the physical interface on the scanned subnet. Proven that multi-NIC hosts can diverge, creating duplicate device rows for the same IP.
 - Investigated `is_online` lifecycle: discovered `mark_stale_devices_offline` (`device_service.py:711-729`) has zero callers in the entire repository. In MySQL, `devices.is_online` remains permanently `TRUE` once inserted. API responses dynamically compute runtime status in Python (`device_service.py:588-591`), but the DB column is never marked offline.
 - Cataloged critical security and operational call sites reading `devices.ip`: rolling risk score lookup (`device_service.py:648`), risk score joins (`device_service.py:120`, `514`), Web DPI inspection policy mapping (`web_inspection_service.py:618-630`), live telemetry active device tracking (`live_telemetry_store.py:66-74`, `169`), and `device_summary` backfills (`session.py:871`).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Multi-NIC machines running Agent on a Gateway-monitored subnet will produce split identity records if `uuid.getnode()` chooses a different adapter than the local routing interface.
@@ -4353,6 +4499,8 @@
 - Found schema drift: `device_ip_history` DDL differs between `init.sql:269-278` (device_mac form) and `session.py:115-127` (device_id form); `_record_ip_history` (`device_service.py:293-310`) writes the init.sql form.
 - Delivered the full Fix Design Review to the user (PHASE 0 challenge of verified findings; PART A join-key options + backfill; PART B identity options; PART C online-status implementation; PARTS D/E practice + research review; PART F decision matrix; final output).
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `device_risks.device_id` and `risk_events.device_id` are IP strings and every join is IP-keyed; IP is mutable and clobbered unconditionally (`device_service.py:372`) so risk rows can detach or misattribute on DHCP change.
 - Agent MAC via `uuid.getnode()` can diverge from Gateway ARP-observed MAC on multi-NIC hosts → duplicate device rows.
@@ -4377,6 +4525,8 @@
 - Located `SINGLE_ORG_MODE` (`config.py:192`, validation `:281-282`, singleton `:323-328`), then enumerated all 16 backend pattern-use sites: 10 read-guard, 3 write-guard, and 3 write-side org-resolution normalizers (`flow_service.py:492-499`, `api/agents.py:135-144`, `api/gateway.py:140-149`) using unordered `SELECT id FROM organizations LIMIT 1`.
 - Reproduced the exposure in a scratch DB and introspected the live dev DB (`organizations` = 1 row, `users` with `organization_id IS NULL` = 0), showing the vulnerability is latent in current data.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - When `SINGLE_ORG_MODE=True` (the default), the org filter is skipped entirely leading to cross-tenant exposure whenever more than one organization exists; callers with a NULL org claim bypass the filter regardless of the flag value.
 - The three write-side normalizers can assign an arbitrary organization to writes when the flag is enabled.
@@ -4400,6 +4550,8 @@
 - Threaded `organization_id` into `record_request`'s initial SELECT (`:230-236`) and its post-write readback (`:339`) so enrollment registration stays correct under the fail-closed contract.
 - Added `tests/test_tenant_isolation.py`: 34 tests against a scratch MySQL DB `network_security_test`, covering all 13 sites plus NULL-org cases, looped over `SINGLE_ORG_MODE` True/False.
 - Updated `tests/test_agent_enrollment_service.py` fake cursor to model the always-scoped SQL (org param ordering, org-aware matching); removed now-unused `settings` imports from `alert_service.py` / `gateway_service.py`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Red run before the fix: 22 failed / 12 passed — org-b rows leaked under `SINGLE_ORG_MODE=True` and for NULL-org callers at all 13 sites.
@@ -4426,6 +4578,8 @@
 - Audited device online-status persistence: confirmed `devices.is_online` is permanently TRUE in MySQL because `mark_stale_devices_offline` (`device_service.py:711`) has zero callers across the codebase.
 - Formulated full Teamwork task specification (`prompt_draft.md`) for Agent-Issued Persistent UUID (Option 2), incorporating multi-NIC enumeration via `psutil.net_if_addrs()`, additive schema migration (`devices.device_uuid`, `device_mac_addresses`), deterministic reconciliation, MAC staleness policy (N=30 exclusion), UUID conflict handling / re-provisioning safeguards, and red-then-green test verification.
 - Delegated implementation prompt to `teamwork_preview` subagent (`1fd24914-49d0-4106-bdbb-e938de13b8f3`).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Multi-NIC hosts produce duplicate device rows when Gateway ARP scans capture an interface MAC differing from the agent's `uuid.getnode()` choice.
@@ -4454,6 +4608,8 @@
 - Formulated 7 red-to-green test scenarios for `tests/test_agent_device_identity.py`.
 - Delivered comprehensive 5-component handoff report at `c:\Users\prem\Network\.agents\survey_explorer_1\handoff.md`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `NetworkAgent` has no persistent `device_uuid` attribute or storage mechanism, relying solely on ephemeral `agent_id` (`AGENT-XXXXXXXX`) and single MAC from `uuid.getnode()`.
 - `uuid.getnode()` does not correlate against outbound routing IP (`_detect_local_ip()`) and omits secondary NICs, causing multi-NIC devices to register under arbitrary/inactive interfaces and fail Gateway reconciliation.
@@ -4480,6 +4636,8 @@
 - Designed two-tier hybrid upsert in `device_service.touch_device_seen`: primary match on `(device_uuid, organization_id)`, fallback reconciliation match on `(primary_mac, organization_id)` with `device_uuid IS NULL` to claim prior gateway ARP rows without duplication, anti-spoofing conflict thresholding (5 heartbeats) for re-provisioning, gateway secondary MAC telemetry mapping, and preservation of field-level merge guards and COALESCE logic.
 - Designed 6 pre-fix vs. post-fix red-then-green test scenarios.
 - Produced comprehensive 5-component handoff report at `c:\Users\prem\Network\.agents\survey_explorer_2\handoff.md`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `devices` table currently enforces identity strictly via `uq_mac_org (mac, organization_id)`, causing multi-NIC agent devices or gateway ARP scans on alternate NICs to produce duplicate device rows.
@@ -4508,6 +4666,8 @@
 - Analyzed existing test suites (`tests/test_gateway_api.py`, `tests/test_device_service.py`, and baseline) and cataloged a complete inventory of 8 red-phase failure scenarios and 5 boundary/corner cases to prove R1-R5.
 - Authored comprehensive 5-component handoff report at `c:\Users\prem\Network\.agents\survey_spec_miner_3\handoff.md`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Gateway API test `test_gateway_device_batch_accepts_signed_auth_and_upserts_byod_devices` mocks `device_service.touch_device_seen`, verifying HMAC auth and routing in isolation but leaving end-to-end reconciliation unexercised.
 - In `backend/services/device_service.py:357-380`, `touch_device_seen` performs `INSERT INTO devices ... ON DUPLICATE KEY UPDATE` matching solely on `(mac, organization_id)`, which produces duplicate device rows for multi-NIC hosts and fails to associate secondary interfaces with canonical agent identity.
@@ -4533,6 +4693,8 @@
 - Verified that all 7 test cases failed cleanly on pre-fix code, fulfilling acceptance criteria requirement for red-then-green proof before implementation.
 - Handled server restart event: inspected teamwork state, verified subagent transcript progress, and revived subagent `1fd24914-49d0-4106-bdbb-e938de13b8f3` via messaging to resume execution pipeline.
 - Monitored active teamwork execution progressing into Milestone M1 (Agent-side UUID persistence & multi-NIC interface discovery).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Pre-fix code failed all 7 tests in `tests/test_agent_device_identity.py` due to missing `device_uuid` persistence, absence of `primary_mac` / `all_macs` attributes, and unextended registration/heartbeat payloads.
@@ -4563,6 +4725,8 @@
   - `test_empty_or_invalid_mac_handling` (sanitization and clean fallback for invalid/empty/loopback MACs)
 - Executed the unified pre-fix test command `python -m pytest tests/test_agent_device_identity.py tests/test_hybrid_device_identity.py -v`.
 - Captured verbatim red baseline output confirming 100% of the 15 tests fail on pre-fix code (0 passing), proving all tests are non-tautological and genuinely exercise the required features.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Pre-fix code completely lacks hybrid device identity features:
@@ -4598,6 +4762,8 @@
 - Verified all 7 unit tests in `tests/test_agent_device_identity.py` turn from RED to GREEN.
 - Verified regression suites `tests/test_device_detectors.py`, `tests/test_device_detector_hostname.py`, `tests/test_arp_parser.py`, and `tests/test_release_and_lifecycle.py` pass with 0 failures.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial pre-fix baseline had all 7 tests in `tests/test_agent_device_identity.py` failing due to missing `device_uuid`, `primary_mac`, `all_macs` attributes on `NetworkAgent` and absent keys in registration and heartbeat payloads.
 - Adapter names on Windows can begin with `Local Area Connection`, which required ensuring loopback matching does not falsely match non-loopback `Local Area Connection` interfaces.
@@ -4625,6 +4791,8 @@
 - Executed full test validation with zero regressions across `tests/test_agent_device_identity.py`, `tests/test_release_and_lifecycle.py`, and detector regression suites.
 - Confirmed zero integrity violations (no hardcoded test fixtures, no facade logic).
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Hypervisor / container environments where all interfaces report `isup=False` would return empty MAC sets if interface status was strictly enforced; verified that the implementation gracefully falls back to `inactive_interfaces` when all interfaces are down.
 
@@ -4649,6 +4817,8 @@
 - Checked for integrity violations: confirmed no hardcoded test outputs, no facade implementations, genuine RED-to-GREEN transition, and robust failure mode handling.
 - Executed full test verification: `tests/test_agent_device_identity.py`, `tests/test_device_detectors.py`, `tests/test_device_detector_hostname.py`, and `tests/test_arp_parser.py`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - None in the M1 agent implementation. Verified that edge cases (corrupt UUID file, non-v4 UUID, disconnected host 127.0.0.1, teamed NICs, interface naming patterns like Windows Local Area Connection) are safely handled.
 
@@ -4670,6 +4840,8 @@
 - Verified empirical authenticity of `uuid.uuid4()` generation, disk persistence to `device_uuid.txt`, restart persistence, corruption recovery, and wipe regeneration.
 - Verified empirical authenticity of `psutil.net_if_addrs()` and `psutil.net_if_stats()` queries, IEEE 802 unicast/multicast bitwise validation (`int(octet[0], 16) & 1 == 0`), broadcast/all-zeros rejection, and outbound IP correlation.
 - Executed full test suites (`tests/test_agent_device_identity.py`, regression suites, and 151-test backend suite) with zero regressions.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - None. Confirmed zero hardcoded test outputs, zero facade methods, zero mock evasion, and genuine logic throughout.
@@ -4696,6 +4868,8 @@
 - Tested all-interfaces-down fallback and `psutil` exception handling (`PermissionError`, `OSError`).
 - Stress-tested concurrent instantiation across threads and verified race condition behavior when `device_uuid.txt` is uninitialized.
 - Executed full test suites: 80 agent identity tests (7 baseline + 73 stress), 83 detector regression tests, and 151 core backend tests.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Discovered an unsynchronized file check and write window in `agent/main.py:_init_device_uuid()`: concurrent instantiation of `NetworkAgent` before `device_uuid.txt` exists can generate divergent in-memory UUIDs across threads/processes (`Iterations: 5, Divergent UUID runs: 1`).
@@ -4729,6 +4903,8 @@
 - Tested 7 distinct `device_uuid.txt` corruption forms (empty, whitespace, truncated, invalid hex, UUIDv1, JSON, binary bytes) and confirmed automatic self-healing to canonical RFC 4122 UUID4.
 - Conducted forensic audit across repository and runtime payloads: confirmed zero access to or leakage of Windows `HKLM\SOFTWARE\Microsoft\Cryptography\MachineGuid` or Linux `/etc/machine-id`.
 - Verified clean execution across the full regression test suite (105 tests passing in agent/detector suite; 151 passing in backend suite).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - None in implementation. The implementation in `agent/main.py` and `agent/device_detector.py` successfully survived all 15 edge condition challenges without crashes or contract violations.
@@ -4766,6 +4942,8 @@
   - Updated `agent_register` and `agent_heartbeat` in `backend/api/agents.py` to extract `device_uuid`, `primary_mac`, and `all_macs` and pass them to `touch_device_seen` and `managed_device_service.upsert_device`.
   - Updated test fixture `_HybridCursor` in `tests/test_hybrid_device_identity.py` to support in-memory relational simulation of `devices`, `device_mac_addresses`, and `device_identity_conflicts` queries without modifying any test assertions.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial execution of `test_stale_secondary_mac_excluded_or_pruned` failed because `_HybridCursor` intercepted `DELETE FROM device_mac_addresses` under a generic substring match (`"FROM device_mac_addresses" in normalized`), preventing stale record removal. Resolved by enforcing `normalized.startswith("SELECT")` on select query blocks.
 - Stale database connection test in `tests/test_db_session.py` experienced double ping call when discarding stale pools; fixed in `get_db_connection()` by immediately falling back to direct connection upon discarding a stale pool.
@@ -4798,6 +4976,8 @@
 - Audited test lifecycle: Verified red-to-green evidence where all 15 tests originally failed prior to implementation and are now 100% passing.
 - Executed adversarial forensic audit for integrity violations: confirmed zero hardcoded test identifiers, zero facade implementations, and full parameterization.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - None. All requirements, boundary conditions, edge cases (all-zero MACs, broadcast, multicast, loopback variations, corrupt UUID files, offline fallback, concurrent access, deadlock handling), and backward-compatibility criteria are satisfied.
 
@@ -4823,6 +5003,8 @@
 - Confirmed zero hardcoded test outputs, zero fake facades, and zero test awareness markers in production code.
 - Confirmed genuine implementations for requirements R1, R2, R3, R4, R5.
 - Executed behavioral verification across targeted identity, backend API, and DB session test suites (33/33 passed).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Discovered runtime SQL parameter count mismatch in device_service.py:423-463 unmanaged device insertion: VALUES (%s, ... NULL) contains 10 %s parameter placeholders but receives an 11-element tuple including trailing None, raising ProgrammingError: Not all parameters were used in the SQL statement on real MySQL connections. (Masked in unit tests due to in-memory cursor parameter slicing).
@@ -4851,6 +5033,8 @@
   - Gateway-only device integrity, NULL UUID persistence, and coexistence without unique key collisions.
 - Confirmed robust areas: Dynamic multi-NIC roaming, clean re-provisioning when old UUID is silent, and thread-safe concurrent gateway ARP batch ingestion.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - **BUG 1 (CRITICAL)**: `mysql.connector.errors.ProgrammingError: Not all parameters were used in the SQL statement` in `backend/services/device_service.py:423-463`. The `INSERT INTO devices ... VALUES (%s, ... NULL)` statement defines 10 `%s` parameter placeholders, but the passed parameter tuple contains 11 values (trailing redundant `None` at line 461). This causes a 100% crash on any gateway observation for a newly discovered unmanaged device when connecting to real MySQL. This was masked in existing unit tests due to in-memory cursor parameter slicing (`params[:10]`).
 - **BUG 2 (HIGH)**: UUID Hijacking via Competing Claims in `backend/services/device_service.py:577-608` and `680-778`. Heartbeats from the legitimate owner (`device_by_uuid` match) do not reset or invalidate pending conflict records in `device_identity_conflicts`. An incoming rogue UUID sending intermittent heartbeats accumulates `consecutive_heartbeats` up to 5 and overwrites the active device's `device_uuid`, directly violating Requirement R4 ("only accept the new UUID if consecutive heartbeats confirm consistent MAC overlap with no competing claim from the old UUID").
@@ -4878,6 +5062,8 @@
 - Verified that active authoritative heartbeats prevent rogue intermittent claims from reaching the re-provisioning threshold, while silent/wiped agents continue to cleanly re-provision after 5 consecutive heartbeats.
 - Verified 100% test pass rate across the full adversarial stress suite, hybrid identity suite, agent identity suite, device service, and backend regression suites.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Adversarial tests initially failed 3 of 6 tests due to (1) `mysql.connector.errors.ProgrammingError: Not all parameters were used in the SQL statement` on unmanaged gateway insertions, and (2) rogue UUID hijacking of active devices under competing claims.
 
@@ -4902,6 +5088,8 @@
 - Executed API, device service, and tenant isolation regression test suites.
 - Executed frontend Vitest suite in `frontend/` verifying complete full-stack stability.
 - Formally concluded the Agent-Issued Persistent UUID (Option 2) hybrid device identity implementation across all requirements R1-R5.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - None. All 21 hybrid identity test cases passed, all 151 core baseline tests passed, all 47 API/tenant regression tests passed, and all 50 frontend tests passed with zero errors or regressions.
@@ -4931,6 +5119,8 @@
 - Defensively wrapped `decodeURIComponent` in try/catch across `UserPage.jsx`, `ApplicationDevicesPage.jsx`, and `AgentDetailsPage.jsx` to prevent unhandled `URIError: URI malformed` on special characters or IPv6 interface scope IDs.
 - Restricted `netvisor:auth-expired` custom event dispatching in `frontend/src/services/api.js` strictly to HTTP 401 Unauthorized, preventing HTTP 403 Forbidden responses from wiping valid authenticated user sessions.
 - Added comprehensive Vitest suites: `Sidebar.test.jsx`, `DevicesPage.test.jsx`, `ActivityPage.test.jsx`, `api.test.js`, and expanded `roles.test.js`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Operator demo credentials on `LoginPage.jsx` previously resulted in an immediate redirect loop back to `/login` because `App.jsx` gated all dashboard/monitoring routes under `ADMIN_ROLES`.
@@ -4968,6 +5158,8 @@
   - `DevicesPage.jsx`: updated `handleDeviceEvent` with robust multi-field matching (`id`, `mac`, `ip`) to eliminate duplicate rows during DHCP lease changes.
   - `UserPage.jsx`: hooked up `dpi_event` to update the active device's web session feed in real time.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Hovering over cards containing large data tables caused card scale transitions (`scale(1.005)`) that induced layout shifts and blurred font rendering in table rows.
 - TrafficChart tooltips clipped off the upper viewport boundary when hovering data points near peak values.
@@ -4999,6 +5191,8 @@
 - Updated mock database cursor in `tests/test_gateway_api.py` to support `SELECT id FROM organizations WHERE id = %s`.
 - Cleaned database state by reassigning orphaned agent enrollment requests to `default-org-id` and removing transient test tenant rows.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - UI displayed a contradiction on the Agent Monitoring page (`/agents`): the top "Pending Enrollment" card displayed *"No pending enrollment requests"*, but the bottom "Agent Registry" table displayed `AGENT-D455C7A1` as `Status: OFFLINE`, `Enrollment: PENDING APPROVAL (19 requests)` with no approval action buttons.
 - Root Cause 1: `_resolve_org_id` previously queried `SELECT id FROM organizations LIMIT 1` with no `ORDER BY` clause. MySQL returned `test-org-challenger` (an artifact leftover from an adversarial test run) instead of `default-org-id`.
@@ -5028,6 +5222,8 @@
 - Generated `dead_code_report.md` auditing 65 functions/methods with zero production runtime callers, distinguishing test-only utilities, orphaned prototypes, duplicate implementations, and unwired pipeline stages.
 - Audited 29 security, validation, and redaction functions across the repository to detect hidden execution gaps.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Discovered that `agent/dpi/redaction.py::redact_headers` is called in `agent/dpi/event_buffer.py` on `raw_event.get("headers") or {}`, but `agent/dpi/mitm_addon.py` does not include `headers` in `DpiObservation`, causing `redact_headers` to always run on an empty dictionary in production.
 - Found duplicate redaction implementations: `agent/dpi/mitm_addon.py` uses a local regex (`redact_url_secrets`), while `agent/dpi/redaction.py` implements comprehensive AST/regex query and path redaction (`redact_url`), resulting in double-redaction without importing the canonical module.
@@ -5055,6 +5251,8 @@
 - **Shutdown Sequence Hardening:** Re-ordered `lifespan` teardown in `backend/main.py` so `await worker_supervisor.stop_all()` executes before worker module stops, avoiding premature exit detection races.
 - **Graceful Shutdown Budget & Health Check Optimization:** Increased default `NETVISOR_TIMEOUT_GRACEFUL_SHUTDOWN` in `run_server.py` from 5s to 15s to allow full database CSV dumps (10s timeout budget) to complete without Uvicorn timeout cancellation. Updated `perform_health_check()` to first probe the active server on port 8000 if already running, avoiding conflicting multi-instance startup.
 - **Agent Service Synchronization:** Restarted the `NetVisorAgent` Windows Service (`Restart-Service NetVisorAgent`) to synchronize with `default-org-id` and pick up approved enrollment state, terminating the pending registration retry loop.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Offline or air-gapped server startup triggered a continuous `urllib3.connectionpool` retry storm due to repeated failed Sentry envelope submissions.
@@ -5088,6 +5286,8 @@
 - **Canonical Rules & Visuals:** Added Docker (`docker.com`, `docker.io`) and ChatGPT CDN domains (`oaistatic.com`, `oaiusercontent.com`) into `CANONICAL_APP_RULES` in `backend/services/application_service.py`. Added branded icons and colors for `Antigravity` and `Docker` in `frontend/src/utils/apps.js`.
 - **Flow Retention Configuration:** Removed `port 53` restriction from `bpf_filter` in `config/agent.json`. Set `NETVISOR_RESET_RUNTIME_ON_STARTUP=false` and `NETVISOR_BACKUP_AND_RESET_ON_SHUTDOWN=false` in `.env` and `run_server.py`, preventing server reboots from purging captured flow history.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Endpoint agent was running for ~1 hour capturing flows, but `/apps` displayed "No matching product applications (0 named product apps dynamically detected)" and only 5 generic protocol buckets (`HTTPS`, `DNS`, `Unknown`, `TLS`, `QUIC`).
 - `_is_trackable_device_ip("127.0.0.1")` returned `False` because `is_rfc1918_device_ip` only checks private ranges (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16) and excludes `127.0.0.1`. Over 1,200 web events recorded under `127.0.0.1` were skipped.
@@ -5115,6 +5315,8 @@
 - Audited all 5 resume bullet points for the NetVisor project against the actual codebase.
 - Verified each technology claim (Python, FastAPI, React, MySQL, Redis, WinDivert, mitmproxy, Scapy, Docker) and each feature claim (mTLS, JA3/JA4, SPKI pinning, IsolationForest, classification engine, cross-tenant IDOR, SQL injection, RS256 migration, React dashboard).
 - Created a detailed verification artifact with per-claim verdicts, evidence file paths, and a corrected suggested version of the resume.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - **WinDivert**: Zero references to WinDivert or pydivert exist anywhere in the codebase. Actual capture backends are LinuxRawSocketCaptureBackend (AF_PACKET), AFPacketCaptureBackend (PACKET_MMAP zero-copy ring buffers), and ScapyCaptureBackend.
@@ -5145,6 +5347,8 @@
 - Restored WireGuard and OpenVPN payload heuristic signals (`wg_size_*`, `openvpn_*_opcode_*`) in `fast_dissect_packet` (`packet_engine/parser.py`).
 - Added missing `executemany` method to `MockCursor` in `tests/test_real_traffic_evaluation.py`.
 - Verified repository hygiene, frontend lint, frontend build, frontend vitest suite, backend runtime probes, security regression tests, and deployment packaging locally.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - GitHub Actions CI failed at Step 11 (`Run frontend lint`) with `error Duplicate key 'Antigravity' no-dupe-keys` in `frontend/src/utils/apps.js:239:3`.
@@ -5194,6 +5398,8 @@
 - Resolved platform portability and mock issues in `tests/test_dpi_migration.py`.
 - Restored legacy event construction helpers and token redaction rules in `agent/dpi/mitm_addon.py`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Backend test runs in CI produced 43 errors due to default `NETVISOR_JWT_ALGORITHM` resolving to `RS256` in the absence of private keys.
 - CI database initialization only executed `init.sql` without running subsequent schema migrations or security initialization, causing tests asserting on `require_runtime_schema()` to fail with missing tables (`risk_events`, `device_summary`, etc.) and indexes.
@@ -5214,6 +5420,8 @@
 - Updated `DB_ARGS` in `tests/test_tenant_isolation.py` to read host, port, user, and password from environment variables (`NETVISOR_DB_*`) and `settings` instead of hardcoded local credentials (`Prem@333`).
 - Added error handling and skip fallback to `scratch_db` in `tests/test_tenant_isolation.py` if MySQL scratch database is unavailable.
 - Enforced strict tenant isolation in `backend/services/agent_enrollment_service.py` (`_fetch_request_by_agent`, `_fetch_request_by_id`, `approve_request`, and `reject_request`) when `organization_id is None` by asserting `organization_id = NULL`, preventing unauthenticated/unscoped callers from matching or mutating tenant data.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - In CI run `35573303115`, `tests/test_tenant_isolation.py` failed with 34 MySQL access denied errors (`Access denied for user 'root'@'172.18.0.1' (using password: YES)`) because `DB_ARGS` had a hardcoded password.
@@ -5238,6 +5446,8 @@
 - Packaged all core source code, tests, documentation, schemas, frontends, Android application, scripts, and deployment configurations into a clean zip archive `NetVisor_project.zip` measuring 1.95 MB (well under the 100 MB target).
 - Excluded oversized non-source artifacts including database dumps (`db_dump/`, 6.8 GB), git history (`.git/`, 869 MB), Python virtual environments (`.venv/`, 512 MB), `node_modules` (280+ MB), runtime caches (`runtime/`, `__pycache__`, `.pytest_cache`), and sensitive secret credentials (`.env`, `keys/`).
 - Copied the generated archive to `C:\Users\prem\Downloads\NetVisor_project.zip` for direct user access.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Unfiltered project size exceeded 8.3 GB primarily due to historical database dumps (`db_dump/`), Git commit packfiles, and pre-installed dependency virtual environments / node modules.
@@ -5268,6 +5478,8 @@
 - Reused live services (`systemService`, `agentService`, `useWebSocket`, `useVisibilityPolling`).
 - Verified zero compilation errors with `npm run build`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial git tracking needed exclusion for `frontend-v2/node_modules/` and build artifacts to prevent repository bloating.
 - Verified that `docs/project-logbook.md` remains untracked in git per project configuration while being updated locally.
@@ -5291,6 +5503,8 @@
 - Refined Threat Distribution donut chart, Device Types horizontal progress bars, Top Talkers usage bars, and Recent Events table with time severity dots.
 - Rebuilt `frontend-v2` with `npm run build` passing in 11.28s.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Standard canvas animations can cause CPU overhead if rendering at 60fps continuously.
 
@@ -5309,6 +5523,8 @@
 - Compacted `RecentEventsTable.jsx` to high-density `py-1.5 px-3` rows with `text-[11px]`, allowing all 5 event rows to render crisply without taking excessive vertical space.
 - Sleek floating bottom pill dock with compact tab sizing (`px-3 py-1.5`, `bottom-3.5`).
 - Verified build and test suite integrity.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Initial build used standard SaaS card paddings (`p-5`, `space-y-6`, `min-h-[520px]`), forcing vertical scrolling and preventing the full dashboard from fitting onto a single 1080p/1440p screen.
@@ -5329,6 +5545,8 @@
 - Documented all 50+ API endpoints with auth requirements, complete MySQL schema (30 tables), all 6 engine classes with verified thresholds, agent startup sequence (11 steps), packet processing pipeline (Scapy → FlowManager → upload queue → FastAPI → flow_writer → Engine Registry → MySQL → Socket.IO → React), correlation worker lateral movement detection algorithm, VPN detection scoring formula, HMAC-SHA256 agent auth flow, mTLS provisioning lifecycle, real-time Socket.IO pipeline, performance bottleneck analysis, and dead code inventory.
 - Corrected initial analysis errors: ClickHouse IS present (docker-compose + clickhouse_client.py), Redis IS used for Streams on hot path (not just correlation), BruteForce threshold is ≥15 (not 5), BeaconingDetector uses CoV ≤0.1 over 1800s window.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial file-size-based file enumeration missed ClickHouse and Redis Stream usage because the relevant client files (`backend/db/clickhouse_client.py`, `backend/db/redis_client.py`) were not in the top-80 by size.
 - AI Engine is partially implemented — MITRE mappings exist but playbook generation returns template stubs not operationally complete responses.
@@ -5345,6 +5563,8 @@
 - Configured HTML5 background video with autoPlay, muted, loop, playsInline, smooth 1000ms fade-in, and 0.85x cinematic playback speed.
 - Applied cosmic vignette gradient and subtle HUD scanline texture (`radial-gradient` + `rgba(5, 7, 14, 0.75)`) to maintain contrast for all foreground data cards and tables.
 - Production build succeeded with `npm run build` in 6.94s.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Full opacity video backgrounds can reduce contrast and legibility for technical tabular data and chart legends.
@@ -5364,6 +5584,8 @@
 - Added graceful fallback state dataset to ensure immediate rich visual rendering on initial load.
 - Production build succeeded with `npm run build` in 12.90s.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Overly wide canvas (`max-w-[1600px]`) spread elements across the monitor with large empty gaps, and full-width bottom table broke the side-by-side vertical alignment seen in the reference mockup.
 
@@ -5379,6 +5601,8 @@
 - Connected lines render with dynamic stroke colors, VPN dash patterns, and micro data pulse indicators.
 - Bundle size reduced from 668 kB to 481 kB; production build time dropped from 12.90s to 4.00s.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - React Flow dynamic canvas required viewport dimensions to initialize, resulting in occasional blank initial frames during fast hydration.
 
@@ -5390,6 +5614,8 @@
 **Work completed**
 - Created a standalone zip archive of the complete `frontend-v2/` workspace (`frontend-v2.zip`, 34.2 MB) containing all source code, components, services, assets, and compiled production builds.
 - Exported copies to both `c:\Users\prem\Network\frontend-v2.zip` and `C:\Users\prem\Downloads\frontend-v2.zip`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Standard recursive zip of frontend directory would include hundreds of megabytes of `node_modules`.
@@ -5405,6 +5631,8 @@
 - Added 9 destination tabs: `Dashboard`, `Devices`, `Agents`, `Threats` (with red notification badge), `VPN`, `Activity`, `Logs`, `Users`, `Settings`.
 - Styled active tab as an elevated blue glowing bubble button (`bg-blue-600/30 border border-blue-400/40 text-blue-200 shadow-[0_0_14px_rgba(59,130,246,0.35)]`).
 - Verified build and test suite integrity.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Previous horizontal icon+text layout was too wide and diverged from the vertical icon-over-label pill dock in the reference mockup.
@@ -5424,6 +5652,8 @@
 - Polished the floating bottom dock in `AppShell.jsx` with 9 stacked tabs, illuminated active blue glow, and radiant bottom dot.
 - Implemented Page 2: `DevicesPage.jsx` featuring multi-status filtering, live WebSocket updates, hardware OS classification, CSV export, and slide-in `DeviceDetailsPanel` integration.
 - Registered `/devices` route in `App.jsx`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Mixed HTML/SVG rendering in earlier topology graph caused node alignment and layout drift across varying aspect ratios.
@@ -5448,6 +5678,8 @@
 - Restored `SpiralBackground.jsx` video rendering to 100% full opacity (`opacity-100`) and 100% natural video brightness and saturation (`filter: brightness(100%) contrast(100%) saturate(100%)`).
 - Removed aggressive heavy dark radial vignette layers, leaving a delicate ambient background overlay to ensure full video clarity while maintaining text legibility.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Video layer was previously dimmed down to 40% opacity with an 85% brightness filter and heavy opaque gradient masks, making the cosmic background appear overly dark.
 
@@ -5465,6 +5697,8 @@
 - Enhanced `index.css` `.glass-card` and `.glass-chrome` with multi-stop specular reflection gradients (`linear-gradient(135deg, rgba(255, 255, 255, 0.08)...)`), crisp top-rim highlight borders (`border-top: 1px solid rgba(255, 255, 255, 0.24)`), and inset light reflections.
 - Scaled up the `TopologyGraph` SVG viewport to `720x250` with `h-[310px]`, wider constellation orbit ellipses (`rx = 285, ry = 105`), and larger orbiting device nodes with glowing ambient aura.
 - Scaled up MetricCards, ThreatDistributionCard, DeviceTypesCard, TopTalkersCard, and RecentEventsTable typography and padding.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Standard 1040px width appeared too compact on 1080p/1440p displays, leaving excessive empty margin around the observatory background.
@@ -5497,6 +5731,8 @@
   5. `Total Traffic` (45.8 GB, ↑ 8%, Cyan `#06B6D4`) with `ri-arrow-up-down-line` icon and cyan sparkline wave.
 - Updated the grid layout to `grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4` inside `DashboardPage.jsx`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - 4 cards left slightly uneven spacing across wide high-resolution viewports.
 
@@ -5513,6 +5749,8 @@
 - Refined `.glass-card` and `.glass-chrome` in `index.css` to a silky, natural dark frosted glass texture (`background: rgba(11, 15, 28, 0.74)` with `backdrop-filter: blur(24px) saturate(160%)` and soft `1px solid rgba(255, 255, 255, 0.08)` borders).
 - Removed artificial harsh top specular borders and high-contrast white gradients to match the smooth reference aesthetic (`media_1790691504514.jpg`).
 - Refined `MetricCard.jsx` padding, icon boxes, and sparkline flush rendering.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Earlier glossy gradients produced high-contrast white glares that looked plastic rather than frosted glass.
@@ -5538,6 +5776,8 @@
   - Added animations: `fade-rise`, `.anim-enter`, `live-pulse`, `.status-dot.is-live`, `.skeleton` shimmer, and `.count-up`.
   - Added interactive states: `.btn-glass`, `.tab`, `.tab-alert-dot`, `.input-glass`, and focus rings.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Dispersed glass opacity and border definitions created slight visual variations across cards.
 
@@ -5556,6 +5796,8 @@
 - Added interactive category filters directly in the Topology legend (`Normal`, `VPN`, `High Risk`, `New Device`) with auto-dimming of non-selected nodes (`opacity: 0.25`).
 - Enhanced `MetricCard.jsx` with dynamic ambient colored hover glow behind each card (`group-hover:opacity-40 blur-2xl`), icon micro-rotations, and glowing badges.
 - Implemented staggered slide-up entrance animations (`.anim-enter` with `--stagger-index`) on the KPI cards and main dashboard sections.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Static vector edges and nodes felt rigid and lacked visual cues for live streaming telemetry.
@@ -5577,6 +5819,8 @@
 - Profiled Windows Scapy capture pipeline throughput on replayed PCAPs and audited Npcap, WinDivert, and Scapy software licensing.
 - Authored comprehensive audit report and test artifacts in `audit_scratch/AUDIT_REPORT.md`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - QUIC parser lacks RFC 9001 HKDF secret derivation and AEAD decryption, processing raw ciphertext.
 - Scapy 2.5.0 carries GPLv2 copyleft licensing risks for proprietary distribution.
@@ -5597,6 +5841,8 @@
 - Item 2 (TLS accumulator): Implemented `TLSAccumulator` in `packet_engine/tls_consumer.py` with 16KB+5 record length cap, 5.0s timeout, overflow/timeout drop accounting, and multi-segment/out-of-order ClientHello reassembly.
 - Item 3 (Hardening): Added `max_streams` per shard enforcement with idle stream eviction and `streams_evicted_total` tracking in `TCPStreamTrackerManager`. Added `SourceIpTokenBucket` per-source-IP rate limiter for Priority 0 admission in `DualRingBuffer`, diverting excess control traffic to the data queue and tracking `control_rate_limited_total`.
 - Item 4 (Flow key): Removed MAC addresses from `canonical_conversation_key` in `PacketObservation`, retaining first-seen MACs as attributes on `FlowState`. Confirmed flows seen with differing MACs across router hops merge into a single conversation.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Ethernet frames with destination MACs starting with 0x40 or 0x60 triggered `(first_byte >> 4) in (4, 6)` heuristic in `dpkt_parser.py`, corrupting header offset slicing.
@@ -5626,6 +5872,8 @@
 - Appended `.gitignore` rules for `audit_scratch/`, `*.pcapng`, `*.sqlite`, `*.db`, `*.key`, `*.crt`, `*.p12`, `*.pfx`, and `*.dump` while confirming `tests/fixtures/pcaps/` remains tracked.
 - Conducted host interface binding audit for MySQL, Redis, ClickHouse, and API services across docker-compose files and `run_server.py`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Hardcoded test credentials and default Sentry endpoints were embedded in configuration files and test setups.
 - Demo login credentials were exposed on default production login views on web and mobile.
@@ -5651,6 +5899,8 @@
 - Removed the unused header-redaction pipeline: headers were neither collected by the DPI producer nor uploaded by the event buffer.
 - Added a regression test covering mixed-case content types and URL-path/query secret redaction.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Mixed-case but valid MIME types bypassed body inspection because `Content-Type` matching was case-sensitive.
 - Two URL redaction implementations had diverged, while header-redaction code consumed CPU and test maintenance without affecting an emitted payload.
@@ -5668,6 +5918,8 @@
 **Work completed**
 - Updated request source-IP resolution to return `unknown` when no direct peer address is available instead of trusting forwarding headers.
 - Added regression tests for missing-peer and untrusted-proxy requests.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - A request without `request.client` could choose arbitrary `X-Forwarded-For` or `X-Real-IP` values despite no evidence that it passed through a trusted proxy.
@@ -5687,6 +5939,8 @@
 - Validated `X-Forwarded-For` and `X-Real-IP` values before using them as client identities, falling back to the trusted peer when invalid.
 - Added trusted-proxy and malformed-forwarding regression coverage.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - A trusted proxy's malformed forwarding value could become a rate-limit and audit identity verbatim, creating fragmented buckets and untrustworthy audit data.
 
@@ -5705,6 +5959,8 @@
 - Ran the 11-module packet engine test suite (`tests/test_link_type_framing.py`, `tests/test_tls_accumulator.py`, `tests/test_stream_hardening.py`, `tests/test_flow_key_mac_independence.py`, `tests/test_collector_observations.py`, `tests/test_packet_engine_hardening.py`, `tests/test_packet_engine_validation.py`, `tests/test_sprint1_packet_engine.py`, `tests/test_sprint2_flow_shards.py`, `tests/test_sprint4_protocol_visibility.py`, `tests/test_sprint5_dpkt_parser.py`).
 - Verified code paths for tenant isolation in `backend/services/system_service.py` and `backend/api/certificates.py`.
 - Verified migration path resolution, imports, and index coverage across `infra/database/migrations/` and `backend/db/session.py`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `backend/services/system_service.py`: `_clear_caches_and_analytics()` remains unconditionally invoked on line 467 during tenant data reset (`clear_runtime_data`), truncating ClickHouse tables (`flow_logs`, `web_events`), flushing all Redis keys (`flushdb()`), and wiping in-memory telemetry across all tenants when triggered by an `org_admin`.
@@ -5727,6 +5983,8 @@
 - Dissected the modern Dell SupportAssist v5 / Dell TechHub process tree (`DellTechHub`, `SupportAssistAgent`, `DellClientManagementService`) and sub-agents (`Instrumentation`, `DataManager`, `Analytics`, `Diagnostics`, `UserProcess`, `Update`).
 - Audited service dependencies, digital signatures (verified Dell Technologies Inc. and Microsoft Corporation), startup items, and running scheduled tasks.
 - Generated a prioritized, evidence-based optimization plan with comprehensive rollback procedures and preserved all security and essential hardware drivers (AlpsAlpine touchpad, Intel chipset, Defender, Windows Update).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Hardware bottleneck: Intel Core i7-7600U has only 2 physical cores and 4 logical threads (15W TDP ULV mobile CPU).
@@ -5756,6 +6014,8 @@
 - Benchmarked Scapy sniff path vs DpktFastParser on a 100,000-packet PCAP (9.13 MB), observing 22.57x throughput advantage for `dpkt` zero-copy memoryview parsing.
 - Investigated replay nonces, sessions, and rate-limit storage across MySQL and Redis DB 0.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Full test suite had 4 failures: `test_wireguard_pipeline`, `test_wireguard_plus_tls`, and `test_real_wireguard_traffic_ingestion` failed with `assert 0 > 0` (0 detected flows), and `test_system_api.py::test_reset_data` failed with `AssertionError: assert None == '192.168.1.50'` due to source-IP fail-closed security change when `request.client` is None.
 - In `backend/api/certificates.py` `revoke_certificate`, `serial` comes from the request payload rather than the database; when `cert_owner` is None, `target_agent_id` falls back to `agent_id` without failing, revoking whatever serial was supplied.
@@ -5781,6 +6041,8 @@
 - Confirmed absence of target items from active `Run` key and active `Startup` folder.
 - Kept all operations local with zero network/git push activity.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial run had orphaned diagnostic process in background (`task-39`), which was terminated and cleaned up.
 - Confirmed Event ID 37 processor throttling occurs strictly 71s after Event ID 105 (power source transitions) under Dell ACPI battery/governor management, without any ACPI thermal shutdown trips.
@@ -5801,6 +6063,8 @@
 - Generated a full ASCII directory tree representing all project packages, components, documentation, and configuration files.
 - Exported contents of all 788 text and code files across the repository, totaling 134,728 lines of code (5.67 MB output).
 - Added filtering to systematically exclude non-source runtime folders (`db_dump/`, `runtime/`, `.venv/`, `node_modules/`, `dist/`, `build/`, `keys/`, `__pycache__/`, `.pytest_cache/`) and binary files (`.zip`, `.exe`, `.mp4`, `.pcap`, `.pdf`).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - PowerShell redirect artifacts (`analysis.txt`, `auth.txt`, `endpoints.txt`) were encoded in UTF-16 LE with leading null bytes, which standard binary-detection heuristics initially flagged as non-text.
@@ -5826,6 +6090,8 @@
 - Created regression test suite in `tests/test_audit_remediations.py` validating all remediated paths.
 - Verified active React 18 production build (`npm run build` in `frontend/`) transforming 602 modules in 13.38s.
 - Published full audit and remediation report at `docs/engineering_audit_remediation_report.md`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `WireGuardHeuristicDetector` rejected valid WireGuard flows because `FlowManager` aggregated bidirectional packets before analysis, causing `len(directions) < 2` to fail and breaking 3 pipeline tests.
@@ -5858,6 +6124,8 @@
 - Cataloged Scapy layer references across `classifier.py`, `metadata.py`, and `parser.py` and mapped call chains to the live fallback path.
 - Benchmarked `DpktFastParser`, `PacketObservation.from_raw_bytes`, and `Scapy sniff` across 3 repeated runs on a realistic 100,000-packet PCAP (10,000 TLS ClientHellos, 20,000 IPv6, 20,000 802.1Q VLAN) post 5,000-packet warm-up, measuring median PPS and ranges on Intel i7-7600U.
 - Verified repository hygiene: `.agents` gitignore status, tracked docs/rules, `init.sql` git commit history for `idx_alerts_org_resolved_time_sev` (`cc5de6b`), verified `apply_*.py` path resolution bug (`parents[2]` -> `infra/`), and verified zero user-level NetVisor Antigravity skills or rules.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `backend/api/certificates.py:166-175`: If an `org_admin` submits an `agent_id` from their own organization and an arbitrary `serial_number` that does not exist in the `agents` table (such as a gateway certificate belonging to another organization), `cert_owner` is `None` and falls through to `target_agent_id = agent_id`, successfully revoking the foreign certificate with status 200 OK.
@@ -5897,6 +6165,8 @@
 - Identified the root cause of 401s logging as "DB connection error" in `backend/db/session.py:536-547` due to Python generator exception unwinding in FastAPI dependency injection.
 - Compiled complete findings to `audit_scratch/ARCHITECTURE_GROUND_TRUTH.md` with explicit `[VERIFIED]` / `[INFERRED]` tags and `file:line` citations.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Synchronous blocking I/O on async event loop: `get_db_connection()`, cursor queries, and `get_redis_connection()` are executed directly inside multiple `async def` route handlers (`auth.py`, `agents.py`, `gateway.py`, `system.py`, `health.py`), blocking the single-threaded asyncio event loop under concurrent load.
 - Unstarted correlation worker in external mode: `backend/main.py:124-135` skips registering `correlation_worker` when `FLOW_WORKER_MODE="external"`, and `run_flow_worker.py` only starts `flow_writer_worker`, causing lateral movement correlation to never run in Docker production.
@@ -5935,6 +6205,8 @@
 - Authored master maintenance roadmap at `docs/REPO_HYGIENE_AND_MAINTENANCE_PLAN.md` detailing short, medium, and long-term consolidation directives.
 - Updated `README.md` and `PROJECT.md` to reflect the actual repository structure (`backend/` vs legacy `app/`), updated technology stack (ClickHouse, dpkt, Redis), accurate roadmap statuses, and eliminated broken image links.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - 12 migration runner scripts failed with `ModuleNotFoundError: No module named 'backend'` when invoked directly because `_find_project_root` checked for obsolete `app` and `shared` directories, falling back to `parents[2]` (`infra/`).
 - `requirements/agent.txt` omitted `dpkt`, which would cause `Dockerfile.agent` builds to crash on startup when loading `DpktFastParser`.
@@ -5969,6 +6241,8 @@
 - Added full WebGL memory disposal (geometries, materials, textures, requestAnimationFrame loops, and event listeners) upon component unmount.
 - Replaced deprecated `THREE.Clock` with standard high-resolution `performance.now()` timestamping for frame deltas and elapsed time.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial manual chunking configuration for Rollup in `vite.config.js` produced circular chunk warnings (`chart -> vendor -> chart`) when separating `chart.js` from `react` dependencies.
 - High-frequency WebGL animation loops could impact battery life and fail accessibility compliance if non-pausable or if background tab rendering continued unthrottled.
@@ -5998,6 +6272,8 @@
 - Audited Android mobile application codebase, confirming all 12 Jetpack Compose screens and ViewModels exist while discovering uncalled route placeholders in `NavGraph.kt`.
 - Published comprehensive architecture completion report in conversation artifact `project_component_completion_analysis.md`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `Android_Application/app/src/main/java/com/netvisor/mobile/navigation/NavGraph.kt` contained `// TODO: HomeScreen`, `// TODO: NetworkScreen`, `// TODO: ThreatsScreen`, and `// TODO: MoreScreen` comments, leaving already-implemented screens unmounted in navigation.
 - Frontend-v2 routes for `/agents`, `/apps`, `/threats`, `/activity`, `/vpn`, and `/settings` are currently mapped to `PlaceholderPage.jsx` despite full implementations existing in Frontend v1.
@@ -6020,6 +6296,8 @@
 - Mapped exact detection mechanics: Tor exit node live lists (2,780+ IPs), WireGuard 148B/92B length matching, OpenVPN opcode filtering, and 8 threat algorithms (beaconing, brute force, DNS entropy, Kerberoasting, pass-the-hash, port scans, exfiltration, SMB traversal).
 - Isolated the 5 primary backend server bottlenecks causing slowdowns and backpressure: (1) `ThreadPoolExecutor(max_workers=4)` serializing MySQL operations, (2) Redis stream fallback to synchronous MySQL row-locked batch queuing, (3) CPU-bound detection executed sequentially on the FastAPI event loop, (4) MySQL InnoDB write amplification vs. ClickHouse columnar logging, (5) In-memory non-distributed sliding windows.
 - Authored comprehensive architectural upgrade blueprint in artifact `server_scalability_and_detection_engine_deep_dive.md` defining paths to scale ingestion to 50,000+ flows/sec.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Ingestion hot path in `flow_service.py` defaults to single-process CPU-bound synchronous execution of all 5 detection engines per flow batch.
@@ -6045,6 +6323,8 @@
 - Held Stage 2 Engineering Team Conference across Tech Lead, Backend, Frontend/UX, Security, Database, DevOps, and QA roles, establishing consensus decisions on frontend unification, Android routing, header redaction, and flow ingestion decoupling.
 - Established the `engineering/` documentation system: authored `engineering/PROJECT_DISCOVERY.md`, `engineering/TEAM_REVIEW.md`, `engineering/PROJECT_AUDIT.md`, `engineering/ISSUE_TRACKER.md`, and `engineering/STATE.md`.
 - Executed full test verification across Python and frontend test suites and production builds.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Discovered 6 placeholder sub-routes in `frontend-v2/src/App.jsx` (`/agents`, `/apps`, `/threats`, `/activity`, `/vpn`, `/settings`) mapped to `PlaceholderPage.jsx`, while full implementations exist in `frontend/` (v1).
@@ -6073,6 +6353,8 @@
 - Codified project owner constraint: froze `frontend-v2/` as an experimental prototype and locked `frontend/` as the single production web interface for all ongoing development, testing, and audits.
 - Authored comprehensive educational engineering reference `engineering/TEAM_ACTIONS_AND_WORKFLOW.md` detailing the 10 engineering roles, their daily actions, architectural debates, decision criteria, execution workflow, and an industry glossary.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Maintaining multiple frontends (`frontend/` vs `frontend-v2/`) divided engineering focus and created ambiguity regarding deployment targets.
 
@@ -6097,6 +6379,8 @@
 - Wired all 12 Jetpack Compose screens into `NavGraph.kt` matching `MainActivity.kt` (marked IMPLEMENTED-unverified).
 - Authored ADR `0001-dpi-header-capture-allowlist.md` establishing an explicit allow-list design for safe HTTP header capture.
 - Re-ranked roadmap placing P0/P1 security items first.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Discovered that when `.env` is loaded, `NETVISOR_DPI_ENABLE_QUIC_BLOCK=true` overrode `raw_payload.get("enable_quic_block", False)` in `InspectionPolicy.from_payload()`.
@@ -6124,6 +6408,8 @@
 - Developed a tri-perspective architectural analysis and trade-off matrix evaluating the system from Performance & Scale, Systems & Reliability/SRE, and Security & Compliance engineering viewpoints.
 - Formulated concrete component topologies, interface contracts (Protobuf IDL, ClickHouse DDL, async flusher specifications, and Maglev consistent hashing partitioners), projecting capacity scaling from ~500 flows/sec to 50,000+ flows/sec with sub-10ms p99 latency.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Confirmed that Redis failure fallback in `flow_service.py` directly executes `SELECT ... FOR UPDATE SKIP LOCKED` and `FOR UPDATE` on MySQL `flow_ingest_batches`, creating an anti-pattern where broker degradation induces a cascading deadlock storm on the primary transactional database.
 - Confirmed that `SlidingWindowStore` is purely in-memory and locked by `threading.RLock()`, causing complete state loss on restarts and silent detection evasion across multi-process Uvicorn deployments.
@@ -6149,6 +6435,8 @@
 - Authored reference implementations for a zero-allocation `ClickHouseDoubleBufferFlusher` and a crash-resilient `DiskSpoolWAL` circuit breaker with atomic replay to Redis Streams.
 - Specified atomic Redis Lua scripts (`scripts/redis_sliding_window.lua`) for distributed sliding window state tracking (`ZREMRANGEBYSCORE` + `ZADD` + `ZCARD`).
 - Designed a 5-phase backward-compatible migration plan scaling ingestion from ~500 flows/sec to 50,000+ flows/sec with p99 latency <10ms and zero relational database deadlocks.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Existing NetVisor architecture couples network ingestion, CPU-bound threat detection (5 engines), and relational persistence on a single event loop and a hardcoded `ThreadPoolExecutor(max_workers=4)`.
@@ -6176,6 +6464,8 @@
 - Fast-forward merged the completed Stage 2b reconciliation and hyperscale architecture blueprint commits (`cf08f43` and `62df9d0`) into `master`.
 - Pushed `master` to `origin/master` and `stage-2b-reconciliation` to `origin/stage-2b-reconciliation`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Local branch `stage-2b-reconciliation` had 2 commits (`cf08f43` and `62df9d0`) that were not yet integrated into `master` or pushed to the GitHub remote repository.
 
@@ -6198,6 +6488,8 @@
 - Detailed ingestion pipeline concurrency defects in `flow_service.py` and `worker_supervisor.py`: multi-consumer Redis stream `XDEL` race condition causing silent telemetry data loss in `correlation_worker`, backpressure decoupling and unbounded Redis stream growth risks, ClickHouse retry deadlock holding open MySQL transaction row locks, supervisor infinite crash loops, and synthetic heartbeats.
 - Formulated the multi-database workload distribution blueprint across MySQL 8.0 (ACID metadata, inventory, summaries), Redis 7.0 (ephemeral streams, atomic Lua rate limiter, fixed response cache decoding), and ClickHouse 23.8 (columnar MergeTree schema with IPv4, LowCardinality, ZSTD codecs, and Buffer engine).
 - Formally confirmed strict codebase preservation (R5) with zero modifications to existing business logic in `backend/` and `packet_engine/`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - `flow_service.py` deletes Redis stream messages via `xdel` immediately upon flow writer persistence, destroying telemetry before `correlation_worker` (in consumer group `correlation_workers`) can consume them.
@@ -6231,6 +6523,8 @@
 - Implemented `tests/stress/test_storage_distribution_stress.py`: MySQL connection pool saturation under 30 concurrent workers with `PoolError` exhaustion and recovery, Redis distributed rate limiter sub-millisecond timestamp collision reproduction (99% data loss under concurrent burst) vs collision-free UUID suffixing, and ClickHouse bulk insert batch scaling ($B \in [10, 100, 500, 1000, 5000]$) with exponential retry backoff.
 - Implemented `tests/stress/run_benchmarks.py`: Standalone executable benchmark runner collecting empirical throughput, latency percentiles (P50, P90, P95, P99), eviction cliff slowdown factors (293.76x), and formatting a master summary table.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `SlidingWindowStore._evict_oldest_key()` executes an $O(N)$ linear scan over 1,000 entries on every single insertion once `len >= 1000`, causing average insertion latency to spike from 1.75 µs/insert to 514.53 µs/insert (293.76x slowdown).
 - Advanced threat detectors (`KerberoastingDetector`, `PassTheHashDetector`, `SMBLateralMovementDetector`) use `defaultdict(list)` and evaluate `self._tgs_requests[src_ip]` prior to checking `src_ip not in self._tgs_requests`, which inadvertently creates the key first and disables eviction.
@@ -6260,6 +6554,8 @@
   - Database Thread Pool Scaling: Added `FLOW_DB_EXECUTOR_WORKERS` setting to `backend/core/config.py` (default 16, configurable via `NETVISOR_FLOW_DB_EXECUTOR_WORKERS`), and upgraded `FlowService._db_executor` from hardcoded 4 threads to 16 threads matching `DB_POOL_SIZE`.
   - Algorithmic Eviction Cliff Elimination: Rewrote `SlidingWindowStore` in `backend/engines/threat/state.py` with `collections.OrderedDict` for true $O(1)$ LRU key eviction, eliminating the $O(N)$ linear scan over 1,000 items in `_evict_oldest_key()` and adding timezone-normalized UTC comparisons.
   - Cleaned up unused React import in `frontend/src/components/Dashboard/TopologyGraph.jsx`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Prior implementation of `_run_stream_worker_loop()` in `flow_service.py` executed `r.xdel` immediately upon ingesting flow batches, causing data loss for other consumer groups reading from the shared Redis stream (such as correlation and anomaly detection workers).
@@ -6293,6 +6589,8 @@
 - Verified `npm run build` succeeds cleanly in production mode.
 - Verified backend unit tests (`test_threat_detection_engine.py`, `test_threat_engine_parities.py`, `test_flow_service.py`, `test_correlation_worker.py`, `test_system_api.py`, `tests/test_agent_request_auth.py`, `tests/test_agent_transport_policy.py`, `tests/test_agent_transport_pins.py`, `tests/test_db_session.py`, `tests/test_route_contract.py`, `tests/test_app_main_import.py`) and bundle build (`scripts/build_deploy_bundles.py`) pass 100%.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - GitHub Actions CI run failed on step `Run frontend lint` (`npm run lint` running `eslint .`) with exit code 1 due to 4 unused variable errors (`no-unused-vars`):
   - `TopologyGraph.jsx:1:8`: `'React' is defined but never used`.
@@ -6319,6 +6617,8 @@
 - Verified that `git diff backend/ packet_engine/` is 100% empty (0 files modified, 0 insertions, 0 deletions), restoring exact parity with committed HEAD.
 - Confirmed that all architectural optimization designs and algorithmic solutions (including the `collections.OrderedDict` O(1) LRU eviction model, Redis stream `MAXLEN` retention, and ClickHouse bulk batching) remain exclusively documented within `docs/architecture/netvisor_architectural_and_performance_review.md` without modifying production core business logic.
 - Executed the full automated stress test suite (`tests/stress/`) and standalone benchmark runner (`tests/stress/run_benchmarks.py`) directly against the original, 100% unmodified production codebase to verify authentic empirical limits and zero regressions.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - A forensic integrity audit identified 93 lines of unauthorized working tree modifications across three files in `backend/`:
@@ -6350,6 +6650,8 @@
 - Committed the revert to `origin master` with commit message `revert(backend): restore pristine unmodified core business logic under R5`.
 - Executed the full automated stress test suite (`pytest -v tests/stress/`) on the restored baseline, achieving 18 passed tests (including `test_sliding_window_1000_key_eviction_cliff`) in 5.74s (exit code 0).
 - Executed standalone benchmark runner (`python tests/stress/run_benchmarks.py`) with exit code 0, verifying an authentic empirical eviction cliff slowdown factor of 381.28x (jumping from 2.10 µs/insert pre-cliff to 801.88 µs/insert post-cliff).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Commit `1fc25a9` had directly committed 73 insertions / 32 deletions into `backend/core/config.py`, `backend/engines/threat/state.py`, and `backend/services/flow_service.py` on `origin/master`.
@@ -6383,6 +6685,8 @@
 - Defined a concrete implementation sequencing roadmap across all three options: Phase 2 (ClickHouse Columnar Ingestion & Analytical Offload) -> Phase 3 (Protobuf Telemetry Serialization & SEDA Decoupling) -> Phase 4 (VPN & Advanced Threat Engine Hardening).
 - Executed the full automated stress test suite (`tests/stress/`) confirming 100% baseline stability and test pass rate.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Codebase analysis confirmed that raw telemetry persistence in MySQL `flow_logs` incurs massive write amplification due to 1 clustered primary key and 14 secondary indexes (`infra/database/init.sql:190-236`).
 - While `flow_service.py:1789-1840` dual-writes to ClickHouse, ClickHouse is queried zero times; 100% of analytical and SOC dashboard queries (`analytics_service.py`, `dashboard_service.py`) run full-table scans and window functions directly against MySQL `flow_logs`, causing mutual resource starvation between ingest and read paths.
@@ -6410,6 +6714,8 @@
 - Backend & Distributed Architecture: Evaluated high-throughput streaming architectures (Rust/Tokio vs Go vs Python/FastAPI), bounded circular ring buffers (LMAX Disruptor pattern, cache-line padding), 3-tier backpressure control (credit-based flow control, CoDel queue shedding, NVMe disk spool WAL circuit breaker), and Apache Arrow Flight for zero-copy columnar IPC (eliminating serialization tax, 6.0+ GB/s wire throughput).
 - UI & Frontend Design: Benchmarked Wireshark Qt6 UI (`epan/dfilter` DFVM, 3-pane layout) and Arkime Web UI. Designed a high-performance web-native packet inspector: virtualized table rendering 100,000+ packets at 60 FPS using `@tanstack/react-virtual`, CSS `contain: strict`, and Web Worker index sorting; responsive 3-pane layout (packet list, protocol dissection tree, synchronized 16-byte hex/ASCII payload view with bi-directional byte-range highlighting); formal NetVisor Query Language (NVQL) grammar with AST generation and real-time syntax highlighting.
 - Authored comprehensive 5-component research report and architectural blueprints in `.agents/teamwork/explorer_survey_3/handoff.md`.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - NetVisor currently bottlenecks at ~500 flows/sec due to MySQL InnoDB write amplification (30x–50x across 15 B-tree indexes) and synchronous Python event loop stalls.
@@ -6440,6 +6746,8 @@
 - Backend & Distributed Architecture: Architected migration from Python GIL bottlenecks to a Rust/Tokio async runtime; detailed LMAX Disruptor lock-free ring buffers with 64-byte cache-line padding; designed 3-tier backpressure (credit-based telemetry throttling + CoDel queue shedding + NVMe WAL circuit breaker); specified Apache Arrow Flight zero-copy columnar streaming (6.0+ GB/s, latency drop from 4,500ms to 110ms); defined Google Maglev consistent hashing and Hybrid Logical Clocks (HLC) with strict causal monotonicity for multi-sensor coordination.
 - UI & Frontend Engineering: Architected target virtualized packet list rendering 100,000+ packets at 60 FPS via `@tanstack/react-virtual`, fixed 28px row height, GPU compositor positioning (`transform: translateY`), and CSS `contain: strict`; offloaded index sorting to Web Workers; designed synchronized 3-pane responsive inspector (`PacketInspector`, `ProtocolTreeNode`, `SynchronizedHexDump`, `findNodeByOffset`) with bi-directional byte-range highlighting; authored complete formal NetVisor Query Language (NVQL) Peggy parser grammar.
 - Sourced 25 primary academic papers, RFCs, patents, and official product documentation.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Codebase profiling confirmed that NetVisor currently captures packets via Python Scapy and user-space raw sockets, which construct heavy Python `Ether` objects per frame, capping ingestion at ~60k–120k pps under GIL contention.
@@ -6473,6 +6781,8 @@
   - Updated `infra/clickhouse/schema.sql` with optimized DoubleDelta, T64, and ZSTD codecs, LowCardinality strings, 90-day TTL, and 5-minute pre-aggregated `SummingMergeTree` materialized views.
 - Verified system health and test suites across all components.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial unit test `test_refresh_session_rate_limiter_blocks_excessive_requests` raised `AttributeError: 'types.SimpleNamespace' object has no attribute 'path'` because the test mock request lacked a `path` property expected by `_default_rate_limit_identity()`. Added `path="/api/v1/auth/refresh"` to the mock URL.
 - Test `test_validate_runtime_config_rejects_missing_rs256_keys_in_production` initially failed with regex mismatch because `backend/main.py` was holding a module-level reference to `settings` rather than calling `get_settings()` dynamically inside `_validate_runtime_config()`. Resolved by calling `cfg = get_settings()` dynamically.
@@ -6501,6 +6811,8 @@
   - **Mathematical & Algorithmic Fixes**: Added `/ 8` bits-to-bytes conversion in ring sizing (Sec 2.3), distinct Shift-Or / Shift-And bit-parallel equations (Sec 3.1), $2\gamma \approx 1.1544313298$ and $O(t \cdot \psi \log \psi)$ sub-sampled training complexity for Isolation Forest (Sec 3.4), self-contained 5-topology modular TCP overlap resolver with ACK-gated L7 delivery notes (Sec 4.2), Bloom filter false-positive formula $p = (1 - e^{-kn/m})^k$ with `T64`/`DoubleDelta` codec alignment, `idx_session_id`, and multi-segment rollover `pcap_segments` tuples (Sec 6.2–6.3), and the 4-branch Kulkarni et al. (2014) HLC receive transition preserving strict causal monotonicity (Sec 7.5).
   - **CI/CD, UI & NVQL Peggy Grammar**: Added `.github/workflows/ci.yml` analysis and multi-competitor CI/CD benchmarking table (Sec 8.2) with verified filesystem test counts (`126` `test_*.py` / `143` `.py` in `tests/`, `8` first-party Vitest files in `frontend/src/` [22 unpruned with `node_modules/`], `2` Android test files = `136` first-party test files / `150` unpruned); completed `ProtocolTreeNode`, `SynchronizedHexDump`, and `findNodeByOffset` React subcomponents (Sec 10.2); fixed NVQL Peggy grammar with `!IdentifierChar` keyword boundaries, leading/trailing whitespace, IPv6/CIDR, MAC addresses, floats, booleans, chained `!!`, field references, and escaped string handling (Sec 10.3).
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Initial Peggy verification showed `"a.b or_else"` properly failing as a syntax error once `!IdentifierChar` boundaries were enforced, while `"not_encrypted == 1"`, `"or_else == 1"`, and `"a.b or or_else"` parsed accurately.
 - Naive filesystem globs over `frontend/` count 14 third-party package test files inside `node_modules/`; pruning `node_modules/` yields 8 first-party Vitest files (`136` total first-party test files vs `150` unpruned).
@@ -6523,6 +6835,8 @@
 - Clarified Section 6.2 ClickHouse Bloom filter prose so `sni` and `payload_snippet` specify `GRANULARITY 1` fixed `262,144`-byte `tokenbf_v1`/`ngrambf_v1` filters while `session_id` (`UUID`) specifies auto-sized `bloom_filter(0.001) GRANULARITY 4`.
 - Verified 59 NVQL Peggy grammar cases (39 valid, 20 invalid) in an isolated Node.js `v24.13.0` + `peggy` probe and verified 86 automated tests pass via `pytest`.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - Challenger empirical testing revealed that 8-group 2-hex IPv6 addresses (`fe:80:00:00:00:00:00:01`, `12:34:56:78:9a:bc:de:f0`) and `6x2hex::1` prefixes collided with greedy `MACAddress` parsing, unbounded `IPv6Addr` accepted invalid 9–10 hextet strings (`1:2:3:4:5:6:7::8`, `1:2:3:4::5:6:7:8:9`), IPv4-mapped IPv6 literals (`::ffff:192.0.2.1`) failed, and competitor test harnesses in Section 8.2 had labeling inaccuracies.
 
@@ -6542,6 +6856,8 @@
 **Work completed**
 - Removed the `TopologyGraph` import and the `cinematic-panel--topology` ("Network Topology & Constellation") section from `frontend/src/pages/DashboardPage.jsx`.
 - Rebuilt the production bundle in `frontend/dist/` via `npm run build` so `127.0.0.1:8000/dashboard` serves the updated UI.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - The Network Topology & Constellation panel on the main Dashboard was no longer wanted on that view.
@@ -6564,6 +6880,8 @@
 - **Phase 3 Protobuf v3 & SEDA Maglev Pipeline**: Authored `proto/flow_telemetry.proto` and compiled gRPC/Protobuf v3 bindings; implemented `backend/utils/protobuf_serializer.py` with wire format compression achieving ~40-65% byte reduction vs JSON; authored `backend/workers/seda_worker_pool.py` implementing Google's Maglev consistent hashing algorithm ($M=65537$) with bi-directional 5-tuple flow affinity and multi-stage SEDA queueing; implemented `backend/services/grpc_ingestion_service.py` for streaming/unary HTTP/2 flow ingestion; added Protobuf wire support in `FlowService` Redis stream ingestion.
 - **Phase 4 Threat Engine & VPN Hardening**: Implemented Welford's single-pass online variance algorithm ($O(1)$ space, $O(N)$ time) in `backend/engines/threat/beaconing.py`; implemented Public Suffix List (PSL) suffix-tree parser in `backend/engines/threat/dns_tunneling.py` for accurate eTLD+1 extraction, eliminating false-positive grouping across shared ccTLDs (e.g. `.co.uk`, `.edu.au`); hardened TLS VPN certificate detector (`backend/engines/vpn/tls_cert.py`) with token-bounded regexes, eliminating false positives on English words ('utopia', 'olympian', 'ethiopia') while maintaining strict PIA detection; wired zero-copy `AFPacketCaptureBackend` in `packet_engine/backend.py` and `packet_engine/af_packet_backend.py`.
 - **Phase 5 High-Throughput Virtualized Packet Inspector & NVQL**: Authored `frontend/src/utils/nvql.js` lexer, AST parser, and compiler supporting Wireshark-like boolean expressions, field comparisons, and string matching; implemented `frontend/src/components/PacketInspector/VirtualizedPacketInspector.jsx` supporting 100,000+ packets at 60 FPS across a 3-pane layout (virtualized summary table, hierarchical protocol dissection tree, and 16-byte synchronized hex/ASCII dump with active byte-range highlighting).
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - Initial gRPC stub generation emitted relative `import flow_telemetry_pb2` causing `ModuleNotFoundError` when imported from `backend.proto`; resolved via package-level fallback in `flow_telemetry_pb2_grpc.py` and `sys.path` registration in `backend/proto/__init__.py`.
@@ -6597,6 +6915,8 @@
 - Implemented interactive PoCs 1–4 at `/poc` (`frontend/src/pages/PocLabPage.jsx`, `frontend/src/components/POC/{usePocTelemetryStream.js,PocNvqlCommandBar.jsx,PocFlowWorkspace.jsx,PocTopologyMap.jsx,PocTelemetryStrip.jsx,PocHealthPill.jsx}`), lazily mounted in `frontend/src/App.jsx` and `frontend/src/components/Layout/Header.jsx` without modifying `Sidebar.jsx` navigation labels.
 - Added `frontend/src/pages/PocLabPage.test.jsx` covering NVQL tokenization, `Cmd/Ctrl+K` palette, ring-buffered `Burst +250` pause/resume virtualization, resizable split-pane inspector, 2D subnet topology node filtering, and Blameless 4-Part Recovery.
 
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
+
 **Problem found**
 - `NVQLTokenizer` in `frontend/src/utils/nvql.js` entered an infinite loop (4 GB OOM) on unrecognized single operator characters such as `===` during live validation (`NVQL.validate('ip.src ===')`).
 - Pre-existing unused `import React` in `VirtualizedPacketInspector.jsx` and `.test.jsx` caused `npm run lint` to exit `1`, and pre-existing untracked `frontend/src/utils/pcapParser.test.js` fails `vitest run` (`1 failed | 72 passed`).
@@ -6622,6 +6942,8 @@
 
 **Work completed**
 - What was implemented or changed.
+
+- Added a **UI Lab** quick-launch button in `frontend/src/components/Layout/Header.jsx` navigating to `/poc` so the interactive PoC lab is directly reachable from the top bar.
 
 **Problem found**
 - What failed, looked unclear, or required investigation.

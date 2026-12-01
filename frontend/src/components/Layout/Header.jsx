@@ -103,6 +103,16 @@ const Header = ({ onToggleAlerts, onToggleNav }) => {
       <GlobalSearch />
 
       <div className="nv-topbar__cluster">
+        <button
+          type="button"
+          className="nv-button nv-button--secondary"
+          onMouseEnter={playHoverSound}
+          onClick={() => navigate('/poc')}
+          title="Interactive UI Upgrade Lab (/poc)"
+        >
+          <i className="ri-flask-line"></i>
+          <span>UI Lab</span>
+        </button>
         <StatusBadge tone={systemHealth.status === 'Operational' ? 'success' : 'warning'} icon="ri-pulse-line">
           {systemHealth.status}
         </StatusBadge>
