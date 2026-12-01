@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { NVQL } from '../../utils/nvql.js';
 
 const ROW_HEIGHT = 32;

@@ -6590,6 +6590,29 @@
 
 ---
 
+## 2026-12-01 - NetVisor `frontend/` UI Upgrade Roadmap (M1) & Interactive PoC Lab (M2)
+
+**Work completed**
+- Completed and verified `docs/roadmap/frontend-ui-upgrade-roadmap.md` (503 lines) covering full `frontend/` architecture audit (`F1`–`F16`), verified external UI/UX research, backend compatibility matrix, and M2 PoC specifications (`frontend-v2/` and `netvisor_frontend_3.0/` excluded).
+- Implemented interactive PoCs 1–4 at `/poc` (`frontend/src/pages/PocLabPage.jsx`, `frontend/src/components/POC/{usePocTelemetryStream.js,PocNvqlCommandBar.jsx,PocFlowWorkspace.jsx,PocTopologyMap.jsx,PocTelemetryStrip.jsx,PocHealthPill.jsx}`), lazily mounted in `frontend/src/App.jsx` and `frontend/src/components/Layout/Header.jsx` without modifying `Sidebar.jsx` navigation labels.
+- Added `frontend/src/pages/PocLabPage.test.jsx` covering NVQL tokenization, `Cmd/Ctrl+K` palette, ring-buffered `Burst +250` pause/resume virtualization, resizable split-pane inspector, 2D subnet topology node filtering, and Blameless 4-Part Recovery.
+
+**Problem found**
+- `NVQLTokenizer` in `frontend/src/utils/nvql.js` entered an infinite loop (4 GB OOM) on unrecognized single operator characters such as `===` during live validation (`NVQL.validate('ip.src ===')`).
+- Pre-existing unused `import React` in `VirtualizedPacketInspector.jsx` and `.test.jsx` caused `npm run lint` to exit `1`, and pre-existing untracked `frontend/src/utils/pcapParser.test.js` fails `vitest run` (`1 failed | 72 passed`).
+
+**Solution or learning**
+- Added an explicit `if (!word) throw new Error(...)` guard in `frontend/src/utils/nvql.js` so malformed operator sequences fail fast with a syntax error instead of looping.
+- Removed the unused `React` imports in `VirtualizedPacketInspector.jsx` / `.test.jsx` and styled all `/poc` prototypes strictly with `--nv-*` Immersion tokens.
+
+**Evidence**
+- `cd frontend; npm run lint`: `LINT_EXIT=0` (0 errors, 0 warnings).
+- `cd frontend; npx vitest run` (all 11 tracked + PoC test files): `11 passed (11)` files, `75 passed (75)` tests (`ALL_TRACKED_EXIT=0`).
+- `cd frontend; npm run build`: `610 modules transformed`, built in `14.65s` (`BUILD_EXIT=0`).
+- Modified/created files: `docs/roadmap/frontend-ui-upgrade-roadmap.md`, `frontend/src/App.jsx`, `frontend/src/components/Layout/Header.jsx`, `frontend/src/components/PacketInspector/VirtualizedPacketInspector.jsx`, `frontend/src/components/PacketInspector/VirtualizedPacketInspector.test.jsx`, `frontend/src/utils/nvql.js`, `frontend/src/pages/PocLabPage.jsx`, `frontend/src/pages/PocLabPage.test.jsx`, `frontend/src/components/POC/*`, `docs/project-logbook.md`.
+
+---
+
 ## Template for Future Daily Entries
 
 

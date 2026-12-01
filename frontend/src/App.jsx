@@ -28,6 +28,9 @@ const ThemeStorePage = lazy(() => import('./pages/ThemeStorePage'));
 const UserPage = lazy(() => import('./pages/UserPage'));
 const DpiActivityPage = lazy(() => import('./pages/DpiActivityPage'));
 
+// PoC Lab page for interactive prototypes (Milestone M2)
+const PocLabPage = lazy(() => import('./pages/PocLabPage'));
+
 const ProtectedRoute = ({ allowedRoles = null, fallbackPath = '/dashboard' }) => {
     const { user, loading } = useAuth();
 
@@ -98,6 +101,7 @@ function App() {
                 <Route path="/agents/:agentId" element={pageElement(AgentDetailsPage)} />
                 <Route path="/vpn" element={pageElement(VPNPage)} />
                 <Route path="/settings/appearance" element={pageElement(ThemeStorePage)} />
+                <Route path="/poc" element={pageElement(PocLabPage)} />
 
                 {/* Sensitive administration controls gated strictly for admin roles */}
                 <Route element={<ProtectedRoute allowedRoles={ADMIN_ROLES} />}>

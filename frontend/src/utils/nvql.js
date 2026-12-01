@@ -122,6 +122,10 @@ export class NVQLTokenizer {
         this.pos++;
       }
 
+      if (!word) {
+        throw new Error(`Unexpected character "${ch}" at position ${this.pos}`);
+      }
+
       const lower = word.toLowerCase();
       if (lower === 'and') {
         tokens.push({ type: TT.AND, value: 'and' });

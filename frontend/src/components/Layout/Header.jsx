@@ -19,6 +19,7 @@ const routeMeta = [
   { match: (path) => path === '/agents' || path.startsWith('/agents/'), title: 'Fleet Operations', subtitle: 'Agent health and device coverage' },
   { match: (path) => path === '/vpn', title: 'VPN Risk Feed', subtitle: 'Tunnel and proxy detections' },
   { match: (path) => path === '/settings/appearance', title: 'Workspace Store', subtitle: 'Theme environments and visual fidelity' },
+  { match: (path) => path === '/poc', title: 'PoC Lab', subtitle: 'Interactive UI prototypes and prototypes' },
   { match: (path) => path === '/settings', title: 'System Controls', subtitle: 'Runtime and maintenance controls' },
   { match: (path) => path === '/dpi', title: 'Web Inspection', subtitle: 'Global browser visibility' },
   { match: (path) => path.startsWith('/user/'), title: 'Device Workspace', subtitle: 'Evidence-first device investigation' },
