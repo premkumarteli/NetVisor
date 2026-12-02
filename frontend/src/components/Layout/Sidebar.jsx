@@ -27,6 +27,7 @@ const Sidebar = ({ isCollapsed, isMobileOpen, onCloseMobile }) => {
     {
       title: 'Investigation',
       links: [
+        { to: '/inspector', icon: 'ri-terminal-box-line', label: 'Packet Inspector', hint: 'Virtualized dissection & PCAP' },
         { to: '/dpi', icon: 'ri-navigation-line', label: 'Web Inspection', hint: 'Browser activity and evidence' },
         { to: '/threats', icon: 'ri-shield-flash-line', label: 'Threats', hint: 'High-risk detections' },
         { to: '/activity', icon: 'ri-pulse-line', label: 'Traffic', hint: 'Live session activity' },

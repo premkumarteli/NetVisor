@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import SidePanel from './SidePanel';
 import StatusBadge from './StatusBadge';
 import { formatUtcTimestampToLocal } from '../../utils/time';
@@ -87,6 +88,23 @@ const ThreatDrawer = ({ open, threat, onClose, title = 'Threat Audit Details' })
             <span style={{ fontSize: '0.75rem', color: 'var(--nv-text-muted)', display: 'block' }}>Engine Rule ID</span>
             <code style={{ color: 'var(--nv-accent)', fontSize: '0.82rem' }}>{intel.rawKey}</code>
           </div>
+        </div>
+
+        {/* Drill-Down to Packet Inspector */}
+        <div>
+          <Link
+            to={`/inspector?nvql=${encodeURIComponent(
+              intel.targetAsset && intel.targetAsset !== 'Unknown'
+                ? `ip.addr == ${intel.targetAsset}`
+                : 'threat.detected',
+            )}`}
+            onClick={onClose}
+            className="nv-button nv-button--primary"
+            style={{ width: '100%', justifyContent: 'center', textDecoration: 'none' }}
+          >
+            <i className="ri-terminal-box-line"></i>
+            Inspect Packets in Workstation
+          </Link>
         </div>
 
         {/* Advanced Raw JSON (Collapsible) */}

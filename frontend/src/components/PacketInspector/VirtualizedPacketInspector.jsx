@@ -4,9 +4,15 @@ import { NVQL } from '../../utils/nvql.js';
 const ROW_HEIGHT = 32;
 const OVERSCAN = 15;
 
-export function VirtualizedPacketInspector({ packets = [], onPacketSelect, height = 700 }) {
-  const [filterQuery, setFilterQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('');
+export function VirtualizedPacketInspector({
+  packets = [],
+  onPacketSelect,
+  height = 700,
+  initialFilter = '',
+  onFilterChange,
+}) {
+  const [filterQuery, setFilterQuery] = useState(initialFilter);
+  const [activeFilter, setActiveFilter] = useState(initialFilter);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollTop, setScrollTop] = useState(0);
   const [highlightedByteRange, setHighlightedByteRange] = useState(null); // [start, end]
@@ -17,6 +23,12 @@ export function VirtualizedPacketInspector({ packets = [], onPacketSelect, heigh
     transport: true,
     app: true,
   });
+
+  useEffect(() => {
+    setFilterQuery(initialFilter);
+    setActiveFilter(initialFilter);
+    setSelectedIndex(0);
+  }, [initialFilter]);
 
   const containerRef = useRef(null);
 
@@ -102,6 +114,7 @@ export function VirtualizedPacketInspector({ packets = [], onPacketSelect, heigh
       setActiveFilter(filterQuery);
       setSelectedIndex(0);
       if (containerRef.current) containerRef.current.scrollTop = 0;
+      onFilterChange?.(filterQuery);
     }
   };
 
@@ -110,6 +123,7 @@ export function VirtualizedPacketInspector({ packets = [], onPacketSelect, heigh
     setActiveFilter(q);
     setSelectedIndex(0);
     if (containerRef.current) containerRef.current.scrollTop = 0;
+    onFilterChange?.(q);
   };
 
   const toggleNode = (node) => {
@@ -349,15 +363,17 @@ export function VirtualizedPacketInspector({ packets = [], onPacketSelect, heigh
                   className="cursor-pointer font-semibold text-slate-300 flex items-center gap-1 hover:text-cyan-400"
                 >
                   <span>{expandedNodes.eth ? '▼' : '▶'}</span>
-                  <span>Ethernet II, Src: 00:1a:2b:3c:4d:5e, Dst: ff:ff:ff:ff:ff:ff</span>
+                  <span>
+                    Ethernet II, Src: {selectedPacket.src_mac || '00:1a:2b:3c:4d:5e'}, Dst: {selectedPacket.dst_mac || 'ff:ff:ff:ff:ff:ff'}
+                  </span>
                 </div>
                 {expandedNodes.eth && (
                   <div className="pl-4 pt-1 space-y-0.5 text-slate-400 text-[11px]">
                     <div onClick={() => setHighlightedByteRange([0, 6])} className="cursor-pointer hover:text-cyan-300">
-                      • Destination: Broadcast (ff:ff:ff:ff:ff:ff)
+                      • Destination: {selectedPacket.dst_mac || 'ff:ff:ff:ff:ff:ff'}
                     </div>
                     <div onClick={() => setHighlightedByteRange([6, 12])} className="cursor-pointer hover:text-cyan-300">
-                      • Source: 00:1a:2b:3c:4d:5e
+                      • Source: {selectedPacket.src_mac || '00:1a:2b:3c:4d:5e'}
                     </div>
                     <div onClick={() => setHighlightedByteRange([12, 14])} className="cursor-pointer hover:text-cyan-300">
                       • Type: IPv4 (0x0800)

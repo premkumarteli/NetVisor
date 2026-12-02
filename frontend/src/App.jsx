@@ -27,6 +27,7 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const ThemeStorePage = lazy(() => import('./pages/ThemeStorePage'));
 const UserPage = lazy(() => import('./pages/UserPage'));
 const DpiActivityPage = lazy(() => import('./pages/DpiActivityPage'));
+const PacketInspectorPage = lazy(() => import('./pages/PacketInspectorPage'));
 
 // PoC Lab page for interactive prototypes (Milestone M2)
 const PocLabPage = lazy(() => import('./pages/PocLabPage'));
@@ -92,6 +93,7 @@ function App() {
                 <Route path="/user/:deviceIp" element={pageElement(UserPage)} />
                 <Route path="/user/:deviceIp/web-activity" element={pageElement(DpiActivityPage)} />
                 <Route path="/dpi" element={pageElement(lazy(() => import('./pages/DpiDashboard.jsx')))} />
+                <Route path="/inspector" element={pageElement(PacketInspectorPage)} />
                 <Route path="/apps" element={pageElement(ApplicationsPage)} />
                 <Route path="/apps/:appName" element={pageElement(ApplicationDevicesPage)} />
                 <Route path="/threats" element={pageElement(ThreatsPage)} />

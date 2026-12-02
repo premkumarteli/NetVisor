@@ -35,6 +35,7 @@ describe('Sidebar', () => {
     expect(screen.getByText('Devices')).toBeInTheDocument();
     expect(screen.getByText('Applications')).toBeInTheDocument();
     expect(screen.getByText('Fleet')).toBeInTheDocument();
+    expect(screen.getByText('Packet Inspector')).toBeInTheDocument();
     expect(screen.getByText('Web Inspection')).toBeInTheDocument();
     expect(screen.getByText('Threats')).toBeInTheDocument();
     expect(screen.getByText('Traffic')).toBeInTheDocument();
@@ -56,6 +57,7 @@ describe('Sidebar', () => {
     expect(screen.getByText('Devices')).toBeInTheDocument();
     expect(screen.getByText('Applications')).toBeInTheDocument();
     expect(screen.getByText('Fleet')).toBeInTheDocument();
+    expect(screen.getByText('Packet Inspector')).toBeInTheDocument();
     expect(screen.getByText('Web Inspection')).toBeInTheDocument();
     expect(screen.getByText('Threats')).toBeInTheDocument();
     expect(screen.getByText('Traffic')).toBeInTheDocument();
